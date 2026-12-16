@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Research Fellow | astrophysics & cosmology, ML/AI for science <br> Ann Arbor, MI, USA
+subtitle: Research Fellow | astrophysics & cosmology, ML/AI for science
 
 profile:
   align: right
@@ -28,6 +28,9 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
+<!-- Marker: turns the name + subtitle header into the Earth / cosmic-web banner (styled in assets/css/main.scss). Delete to go back to the plain header. -->
+<div class="home-banner" hidden></div>
+
 I am a
 <a href="https://www.stsci.edu/stsci-research/fellowships/nasa-hubble-fellowship-program/2023-nhfp-fellows#section-0067b060-4e8b-412b-ac69-c5a7a35e2e6b" target="_blank">NASA Hubble Fellow</a> based at the University of Michigan.
 I am a researcher working at the interface of astrophysics & cosmology and ML/AI for science.
@@ -40,10 +43,30 @@ Some of the broad questions my research aims to address are:
 - How did the first stars, black holes, and galaxies form, and how did their radiative feedback impact the surrounding primordial hydrogen?
 - How do high-redshift observations of the universe fit with low-redshift observations, and how can they stress-test our cosmological model?
 - How can we robustly and optimally extract weak cosmological signals from noisy and systematics-contaminated data, and how can advances in machine learning / AI accelerate and enhance this process?
+- How can AI agents carry out scientific analyses that are causal, auditable, and reproducible end to end?
 
 I leverage data from <a href="https://reionization.org/" target="_blank">powerful radio telescopes</a>, and design novel, ML-driven analysis frameworks for addressing these questions.
 Some of my <a href="/bayeslim">current work</a> is in developing the first fully end-to-end and differentiable Bayesian forward model for 21cm line intensity mapping telescopes that will reveal the universe's structure at early times.
 I am also <a href='/research'>working on</a> understanding how generative models can be reliably applied to statistical inference problems within the physical sciences, with a focus on generalization, model mis-specification, and robust probability density calibration for scientific inference.
+
+More and more, my work asks how AI can change the way science itself gets done.
+I am pursuing two connected threads: generative models that are trustworthy enough to use as instruments for scientific inference, and causal, agentic pipelines that make analyses interpretable and reproducible by construction.
+
+{% comment %}
+AI for Science card: hidden until /ai-for-science/ is published. Delete these comment tags to show it.
+<div class="ai4s-now">
+  <a href="{{ '/ai-for-science/' | relative_url }}">
+    <span class="ai4s-now__sun">
+      <video src="{{ '/assets/video/sun171_disk_480.mp4' | relative_url }}" poster="{{ '/assets/img/sun171_disk_poster_480.jpg' | relative_url }}" muted loop playsinline autoplay aria-hidden="true"></video>
+    </span>
+    <span class="ai4s-now__body">
+      <span class="ai4s-now__title">AI for Science</span>
+      <span class="ai4s-now__text">How to build generative models into trustworthy instruments for astrophysical inference, and how to accelerate science with agentic pipelines without losing reproducibility and the scientists themselves.</span>
+    </span>
+    <span class="ai4s-now__arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</div>
+{% endcomment %}
 
 Previously, I was a <a href="https://physics.mit.edu/research/pappalardo-fellowships-in-physics/" target="_blank">Pappalardo Fellow</a> at MIT. I received a PhD in astrophysics from UC Berkeley in 2020, and a BS in physics and astrophysics at the University of Michigan in 2015.
 

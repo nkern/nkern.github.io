@@ -42,3 +42,19 @@ profiles:
   - align: right
     content: profile_talks.md
 ---
+
+{% comment %}
+AI for Science feature card: hidden until /ai-for-science/ is published. To show it,
+delete these comment tags and add a first `profiles:` entry with only `- align: right`
+(no image or content), so the profiles layout renders this body above the projects.
+<div class="ai4s-card-wrap">
+  <a class="ai4s-card" href="{{ '/ai-for-science/' | relative_url }}">
+    <video class="ai4s-card__sun" src="{{ '/assets/video/sun171_disk_480.mp4' | relative_url }}" poster="{{ '/assets/img/sun171_disk_poster_480.jpg' | relative_url }}" muted loop playsinline autoplay aria-hidden="true"></video>
+    <span class="ai4s-card__body">
+      <span class="ai4s-card__title">AI for Science</span>
+      <span class="ai4s-card__text">How to build generative models into trustworthy instruments for astrophysical inference, and how to accelerate science with agentic pipelines without losing reproducibility and the scientists themselves.</span>
+      <span class="ai4s-card__cta">Read more &rarr;</span>
+    </span>
+  </a>
+</div>
+{% endcomment %}
