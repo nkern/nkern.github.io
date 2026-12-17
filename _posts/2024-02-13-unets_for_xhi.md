@@ -2,9 +2,9 @@
 layout: post
 title: Training a U-Net for cosmological image segmentation
 date: 2024-02-10
-tags: computer-vision CNN deep-learning
+tags: computer-vision deep-learning
 author: Nicholas Kern
-description: Emulating cosmological radiative transfer with a U-Net — predicting ionized regions from the dark-matter density field using py21cmnet and PyTorch.
+description: "Emulating cosmological radiative transfer simulations with a U-Net: predicting ionized regions from the dark matter density field."
 ---
 
 This demo uses the <a href="https://github.com/nkern/py21cmnet" target="_blank">`py21cmnet`</a> package (built on PyTorch) and the outputs of a real cosmological simulation (from <a href="https://github.com/21cmfast/21cmFAST" target="_blank">21cmFAST</a>) to train a UNet. The goal is to take the starting 2D matter field distribution and predict where in the simulation the baryonic field would be ionized. This is in effect emulating the process of cosmological radiative transfer, which is generally the most computationally expensive component of large-scale cosmological simulations. See also <a href="https://arxiv.org/abs/2102.06713" target="_blank">arxiv:2102.06713</a> for another recent implementation of this approach.
