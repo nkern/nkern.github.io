@@ -1,0 +1,151 @@
+/*
+ * Copyright 2018 The Distill Template Authors
+ * Modifications copyright 2026 Parallax: authors as one block with
+ * contribution marks, affiliations and date on the side; typography and
+ * colours.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+d-byline {
+  contain: style;
+  overflow: hidden;
+  border-top: 1px solid var(--plx-rule-soft);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding: 1.5rem 0 1.6rem;
+  min-height: 1.8em;
+  color: var(--plx-ink-1);
+}
+
+/* Authors take the room; affiliations and date sit on the side. */
+d-byline .byline {
+  grid-column: text;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem 2.5rem;
+}
+
+@media(min-width: 600px) {
+  d-byline .byline {
+    grid-template-columns: minmax(0, 1fr) fit-content(15rem);
+  }
+}
+
+d-byline h3 {
+  font-family: var(--plx-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plx-ink-2);
+  margin: 0 0 0.3rem;
+}
+
+d-byline p {
+  margin: 0;
+}
+
+d-byline .byline-authors p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  /* Names fill each line in turn; "pretty" only avoids a lone last name. */
+  text-wrap: pretty;
+}
+
+/* Groups of authors ("newGroup"), each on lines of its own. */
+d-byline .byline-authors p + p {
+  margin-top: 0.4rem;
+}
+
+d-byline .author {
+  white-space: nowrap;
+}
+
+d-byline .name {
+  font-weight: 600;
+  color: var(--plx-ink);
+}
+
+d-byline sup {
+  margin-left: 0.1em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 0;
+  color: var(--plx-gold-ink);
+  font-variant-numeric: lining-nums;
+}
+
+d-byline .byline-meta {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+/* Affiliations, date and DOI are set in the text face, at the captions'
+   size; the small labels above them stay in the interface face. */
+d-byline .byline-meta p {
+  font-family: var(--plx-font-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+d-byline .byline-affiliations sup {
+  margin: 0 0.25em 0 0;
+}
+
+@media(max-width: 599px) {
+  d-byline .byline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 2.5rem;
+  }
+}
+
+d-byline .byline-notes {
+  grid-column: 1 / -1;
+  font-family: var(--plx-font-text);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--plx-ink-2);
+}
+
+d-byline .byline-notes > span {
+  display: inline-block;
+  margin-right: 1.5em;
+}
+
+d-byline .byline-notes sup {
+  margin: 0 0.2em 0 0;
+}
+
+d-byline a,
+d-article d-byline a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+}
+
+d-byline a:hover,
+d-article d-byline a:hover {
+  color: var(--plx-gold-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--plx-gold);
+  text-underline-offset: 3px;
+  border-bottom: none;
+}
+
+d-byline .byline-notes a {
+  color: var(--plx-gold-ink);
+}

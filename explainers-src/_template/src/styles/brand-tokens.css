@@ -1,0 +1,70 @@
+/*
+ * Copyright 2026 Parallax
+ * Modifications copyright 2026 Nicholas Kern: the colours and fonts of
+ * nkern.github.io (al-folio), light and dark, in place of Parallax's.
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ *
+ * Site colours and type. The variable names (--plx-*) are the template's;
+ * the values are the site's, so an article reads as part of the blog:
+ * --plx-font-display for headings, --plx-font-body for interface text,
+ * --plx-link-text for links, and so on.
+ *
+ * The dark theme is class="dark" on <html>, set from the site's own theme
+ * setting (src/helpers/theme.js). data-plx-theme="dark" or "light" on a
+ * section forces one theme inside it.
+ *
+ * The first rule also lists the theme selectors so that variables defined
+ * from other variables, such as --plx-focus, are recomputed inside a themed
+ * section. Without them, those aliases keep their light values in dark
+ * sections.
+ */
+:root,
+.dark,
+[data-plx-theme="light"],
+[data-plx-theme="dark"] {
+  color-scheme: light;
+
+  /* Surfaces, inks and rules: the site's light theme. */
+  --plx-cream: #ffffff;
+  --plx-paper: #f6f8fa;
+  --plx-paper-2: #eef0f3;
+  --plx-ink: #000000;
+  --plx-ink-1: #333333;
+  --plx-ink-2: #6b6b6b;
+  --plx-rule: #e6e6e6;
+  --plx-rule-soft: #f0f0f0;
+  /* The accent: the site's link colour (cornflower blue). The names say
+     "gold" because Parallax's accent was gold. */
+  --plx-gold: #6495ed;
+  --plx-gold-ink: #3f6fd1;
+  --plx-link-text: #6495ed;
+  --plx-focus: var(--plx-link-text);
+  --plx-gold-deep: var(--plx-gold-ink);
+  --plx-gold-soft: color-mix(in srgb, var(--plx-gold) 50%, white);
+  --plx-gold-button: var(--plx-gold-ink);
+  --plx-button-text: #ffffff;
+
+  /* The site's system font stack for everything, as on the blog. */
+  --plx-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --plx-font-text: var(--plx-font-display);
+  --plx-font-body: var(--plx-font-display);
+  --plx-font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dark:not([data-plx-theme="light"]),
+[data-plx-theme="dark"] {
+  color-scheme: dark;
+  /* The site's dark theme. */
+  --plx-cream: #1c1c1d;
+  --plx-paper: #232326;
+  --plx-paper-2: #2b2b2f;
+  --plx-ink: #e8e8e8;
+  --plx-ink-1: #cfcfcf;
+  --plx-ink-2: #9a9a9a;
+  --plx-rule: #424246;
+  --plx-rule-soft: #303033;
+  --plx-gold: #2698ba;
+  --plx-gold-ink: #4fb3d3;
+  --plx-link-text: #2698ba;
+  --plx-gold-soft: color-mix(in srgb, var(--plx-gold) 45%, #1c1c1d);
+}

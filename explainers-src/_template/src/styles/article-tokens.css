@@ -1,0 +1,88 @@
+/*
+ * Copyright 2026 Parallax
+ * Modifications copyright 2026 Nicholas Kern: the site's surfaces, code
+ * panels and navbar height; a dark theme. Licensed under the Apache License,
+ * Version 2.0 (see LICENSE).
+ *
+ * Article extensions to brand-tokens.css.
+ */
+:root {
+  --plx-page: #ffffff;
+  --plx-white: #ffffff;
+  --plx-gold-dotted: var(--plx-gold);
+
+  /* Tables: the best result and the second best, the band of a section row
+     and the tint of the row under the pointer. */
+  --plx-best: color-mix(in srgb, var(--plx-gold-soft) 60%, var(--plx-page));
+  --plx-secondbest: color-mix(in srgb, var(--plx-gold-soft) 25%, var(--plx-page));
+  --plx-table-section: color-mix(in srgb, var(--plx-ink) 5%, var(--plx-page));
+  --plx-table-hover: color-mix(in srgb, var(--plx-ink) 3%, transparent);
+  --plx-table-hover-solid: color-mix(in srgb, var(--plx-ink) 3%, var(--plx-page));
+
+  /* Code blocks: the site's code panels. */
+  --plx-code-bg: #f6f8fa;
+  --plx-code-border: #e6e8eb;
+  --plx-code-text: #24292e;
+  --plx-code-comment: #6a737d;
+  --plx-code-keyword: #d73a49;
+  --plx-code-string: #032f62;
+  --plx-code-number: #005cc5;
+  --plx-code-function: #6f42c1;
+  --plx-code-tag: #22863a;
+  --plx-code-punctuation: #586069;
+
+  /* Quotations and callouts: a pale tint of the accent. */
+  --plx-gold-tint: color-mix(in srgb, var(--plx-gold) 8%, var(--plx-page));
+
+  /* Cards. */
+  --plx-card: var(--plx-paper);
+  --plx-card-figure: var(--plx-paper-2);
+  --plx-chip-model: color-mix(in srgb, var(--plx-gold) 14%, var(--plx-page));
+  --plx-card-border: var(--plx-rule);
+  --plx-card-border-hover: var(--plx-gold);
+
+  /* Layout: the site's navbar height. */
+  --plx-nav-height: 59px;
+  /* The text column keeps this width until the window is too narrow for it
+     and its padding; only then does it narrow (styles-layout.css). */
+  --plx-text-width: 680px;
+  /* Room on each side of the text for wider figures: twice this, each side,
+     for figures across the page (shrinks first when space runs short). */
+  --plx-outset: 92px;
+  /* The least space between the text and the edge of the window. */
+  --plx-pad: 16px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --plx-pad: 24px;
+  }
+}
+
+/* The dark theme. html.dark outranks the chart colours' :root rule, which
+   comes later in the styles. */
+html.dark {
+  --plx-page: #1c1c1d;
+  --plx-white: #242427;
+
+  --plx-code-bg: #1c1d21;
+  --plx-code-border: rgba(255, 255, 255, 0.08);
+  --plx-code-text: #e6e6e6;
+  --plx-code-comment: #8b949e;
+  --plx-code-keyword: #ff7b72;
+  --plx-code-string: #a5d6ff;
+  --plx-code-number: #79c0ff;
+  --plx-code-function: #d2a8ff;
+  --plx-code-tag: #7ee787;
+  --plx-code-punctuation: #8b949e;
+
+  /* Chart inks (axes, labels, grid) for a dark ground. */
+  --plx-chart-background: #1c1c1d;
+  --plx-chart-ink: #e8e8e8;
+  --plx-chart-ink2: #cfcfcf;
+  --plx-chart-muted: #9a9a9a;
+  --plx-chart-faint: #8a8a8a;
+  --plx-chart-grid: #2f2f32;
+  --plx-chart-axis: #5a5a5f;
+  --plx-chart-rule: #424246;
+}

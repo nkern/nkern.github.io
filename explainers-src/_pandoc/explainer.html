@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Built from explainers-src/$slug$/index.md by bin/build-explainers. Do not edit:
+  edit the Markdown and build again.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$pagetitle$ | Nicholas Kern</title>
+$if(description-meta)$
+  <meta name="description" content="$description-meta$">
+$endif$
+$if(url)$
+  <link rel="canonical" href="$url$">
+  <meta property="og:url" content="$url$">
+$endif$
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="$pagetitle$">
+$if(description-meta)$
+  <meta property="og:description" content="$description-meta$">
+$endif$
+$if(image)$
+  <meta property="og:image" content="$image$">
+$endif$
+  <!-- The template sets the site's light or dark theme while it loads, so it comes first. -->
+  <script src="$asset-base$template.v2.js"></script>
+  <script src="$asset-base$figures.v1.js"></script>
+  <style>
+    /* Equation references, and helpers for widgets: a row of controls and a line of readout. */
+    a.eq-ref { white-space: nowrap; }
+    figure.widget .widget-mount { min-height: 2rem; }
+    .widget-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-bottom: 0.75rem; }
+    .widget-readout { margin: 0 0 0.5rem; font-size: 14px; color: var(--plx-ink-1); }
+  </style>
+$for(css)$
+  <link rel="stylesheet" href="$css$">
+$endfor$
+$for(header-includes)$
+  $header-includes$
+$endfor$
+</head>
+
+<body>
+  <distill-header></distill-header>
+
+  <d-front-matter>
+    <script type="text/json">$frontmatter-json$</script>
+  </d-front-matter>
+
+  <d-title>
+    <h1>$title$</h1>
+$if(description)$
+    <p>$description$</p>
+$endif$
+  </d-title>
+
+  <d-byline></d-byline>
+
+  <d-article>
+$if(toc)$
+    <d-toc></d-toc>
+$endif$
+$body$
+  </d-article>
+
+  <d-appendix>
+$if(end-matter)$
+$end-matter$
+$endif$
+$if(bibtex)$
+    <d-bibliography><script type="text/bibtex">
+$bibtex$
+    </script></d-bibliography>
+$endif$
+  </d-appendix>
+
+  <distill-footer></distill-footer>
+</body>
+</html>

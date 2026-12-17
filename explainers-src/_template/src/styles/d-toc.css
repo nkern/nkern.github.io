@@ -1,0 +1,448 @@
+/*
+ * Copyright 2026 Parallax
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * Contents, after the reading menu of parallx.ai: a dashed gold track with
+ * a node per section. Where the left margin has room (1150px and wider) it
+ * sits there beside the opening of the article; once it has scrolled away
+ * it folds into a card in the top left corner naming
+ * the section being read. The card opens the same list as a panel below it
+ * (d-toc.js sets html[data-plx-toc] to inline, collapsed or expanded).
+ */
+
+:root {
+  --plx-toc-card-top: 12px;
+  --plx-toc-card-left: 16px;
+  --plx-toc-panel-width: 22rem;
+}
+
+
+/* The track */
+
+.plx-toc {
+  --toc-rule: color-mix(in srgb, var(--plx-gold-deep) 45%, var(--plx-rule));
+  --toc-track: color-mix(in srgb, var(--plx-gold-deep) 65%, var(--plx-rule));
+  --toc-indent: 0.875rem;
+  color: var(--plx-ink-2);
+  font-family: var(--plx-font-body);
+}
+
+.plx-toc ol {
+  position: relative;
+  margin: 0;
+  padding: 0.15rem 0 0.15rem var(--toc-indent);
+  border-left: 1px dashed var(--toc-track);
+  list-style: none;
+}
+
+.plx-toc > ol {
+  padding-bottom: 0;
+}
+
+.plx-toc > ol::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: -1px;
+  height: 0.7rem;
+  border-left: 1px dashed var(--toc-track);
+}
+
+.plx-toc li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* The same spacing in the margin and in the opened panel. */
+.plx-toc li + li {
+  margin-top: 0.35rem;
+}
+
+.plx-toc li[data-depth="1"] + li {
+  margin-top: 0.5rem;
+}
+
+/* The appendices and the end matter, ruled off in light gold. */
+.plx-toc li:is(.plx-toc__appendix, .plx-toc__end--first) {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+}
+
+.plx-toc li:is(.plx-toc__appendix, .plx-toc__end--first)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: calc(-1 * var(--toc-indent) - 0.5rem);
+  border-top: 1px solid var(--plx-gold-soft);
+}
+
+.plx-toc li > ol {
+  --toc-connector-length: var(--toc-indent);
+  margin-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* A branch leaves the main track... */
+.plx-toc li > ol::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--toc-connector-length) - 1px);
+  width: calc(var(--toc-connector-length) + 1px);
+  border-top: 1px dashed var(--toc-track);
+}
+
+/* ...and each track ends in a small gold cross, */
+.plx-toc ol::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -0.5px;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  background:
+    linear-gradient(45deg, transparent 44%, var(--plx-gold-deep) 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, var(--plx-gold-deep) 44% 56%, transparent 56%);
+  transform: translate(-50%, 50%);
+}
+
+/* ...unless the branch rejoins the main track. */
+.plx-toc ol.plx-toc__branch--merges::after {
+  left: calc(-1 * var(--toc-connector-length) - 1px);
+  width: calc(var(--toc-connector-length) + 1px);
+  height: 1px;
+  border-top: 1px dashed var(--toc-track);
+  background: none;
+  transform: none;
+}
+
+.plx-toc a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  color: var(--plx-ink-2);
+  font: 500 0.75rem/1.35 var(--plx-font-body);
+  text-decoration: none;
+  text-wrap: pretty;
+  border-bottom: 0;
+  transition: color 140ms ease;
+}
+
+.plx-toc li[data-depth="1"] > a {
+  color: var(--plx-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.plx-toc li[data-depth="2"] > a {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.plx-toc__num {
+  flex: none;
+  color: var(--plx-ink-2);
+  font-variant-numeric: tabular-nums;
+  transition: color 140ms ease;
+}
+
+/* Section nodes: filled for sections, rings for subsections. */
+.plx-toc a::before {
+  content: "";
+  position: absolute;
+  top: 0.675em;
+  left: calc(-1 * var(--toc-indent) - 0.5px);
+  z-index: 1;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--toc-rule);
+  border-radius: 50%;
+  background: var(--plx-page);
+  transform: translate(-50%, -50%);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.plx-toc ol:not(.plx-toc__branch--merges) > li:last-child:not(:has(> ol)) > a::before {
+  top: auto;
+  bottom: 0.675em;
+  transform: translate(-50%, 50%);
+}
+
+.plx-toc li[data-depth="1"] > a::before {
+  border-color: var(--plx-ink-2);
+  background: var(--plx-ink-2);
+}
+
+.plx-toc li > a:hover,
+.plx-toc li > a[aria-current="location"] {
+  color: var(--plx-gold-ink);
+  border-bottom: 0;
+}
+
+.plx-toc li > a[aria-current="location"] {
+  font-weight: 600;
+}
+
+.plx-toc li > a:hover .plx-toc__num,
+.plx-toc li > a[aria-current="location"] .plx-toc__num {
+  color: inherit;
+}
+
+.plx-toc li > a:hover::before,
+.plx-toc li > a[aria-current="location"]::before {
+  border-color: var(--plx-gold-deep);
+  background: var(--plx-gold-deep);
+}
+
+
+/* In the margin */
+
+d-article > d-toc {
+  display: none;
+}
+
+@media (min-width: 1150px) {
+  d-article > d-toc:not([hidden]) {
+    display: block;
+    grid-column: screen-start / text-start;
+    position: relative;
+    height: 0;
+    align-self: start;
+  }
+
+  d-toc > .plx-toc {
+    position: absolute;
+    top: 0;
+    right: 2rem;
+    box-sizing: border-box;
+    width: min(100% - 3rem, 17rem);
+    padding: 0.8rem 1.5rem 1rem 1.25rem;
+    border-right: 1px solid var(--plx-rule-soft);
+    transition: opacity 180ms ease, visibility 0s linear 0s;
+  }
+
+  /* Folded into the card, or no room beside a wide figure. The list keeps
+     its place, so the script can tell when it comes back into view. */
+  html:is([data-plx-toc="collapsed"], [data-plx-toc="expanded"]) d-toc > .plx-toc,
+  d-toc.is-squeezed > .plx-toc {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s linear 180ms;
+  }
+}
+
+
+/* Folded: the card in the top left corner, and its panel */
+
+.plx-toc-card {
+  position: fixed;
+  top: var(--plx-toc-card-top);
+  left: var(--plx-toc-card-left);
+  z-index: 49;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  max-width: var(--plx-toc-card-max, min(var(--plx-toc-panel-width), calc(100vw - 2 * var(--plx-toc-card-left))));
+  min-height: 2.25rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--plx-gold-deep) 35%, var(--plx-rule));
+  border-radius: 8px;
+  color: var(--plx-ink);
+  background: color-mix(in srgb, var(--plx-page) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+  font: 600 0.8125rem/1.3 var(--plx-font-body);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.35rem);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+html:is([data-plx-toc="collapsed"], [data-plx-toc="expanded"]) .plx-toc-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 0s linear 0s;
+}
+
+/* On a phone, faded while the reader sits still (d-toc.js). */
+html[data-plx-toc="collapsed"] .plx-toc-card.is-idle {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.plx-toc-card:hover,
+html[data-plx-toc="expanded"] .plx-toc-card {
+  border-color: var(--plx-gold-deep);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 9%);
+}
+
+.plx-toc-card__icon,
+.plx-toc-card__chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--plx-gold-deep);
+}
+
+.plx-toc-card__icon svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.7;
+}
+
+.plx-toc-card__chevron {
+  color: var(--plx-ink-2);
+  transition: transform 160ms ease;
+}
+
+html[data-plx-toc="expanded"] .plx-toc-card__chevron {
+  transform: rotate(180deg);
+}
+
+/* A long section title is cut short, so the card keeps its height. */
+.plx-toc-card__label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plx-toc-card__num {
+  margin-right: 0.45em;
+  color: var(--plx-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.plx-toc--panel {
+  display: none;
+}
+
+html[data-plx-toc="expanded"] .plx-toc--panel {
+  position: fixed;
+  top: calc(var(--plx-toc-card-top) + 2.25rem + 0.5rem);
+  left: var(--plx-toc-card-left);
+  z-index: 58;
+  display: block;
+  box-sizing: border-box;
+  width: min(var(--plx-toc-panel-width), calc(100vw - 2 * var(--plx-toc-card-left)));
+  max-height: calc(100vh - var(--plx-toc-card-top) - 2.75rem - 1rem);
+  max-height: calc(100dvh - var(--plx-toc-card-top) - 2.75rem - 1rem);
+  padding: 0.8rem 1rem 0.9rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--toc-rule);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--plx-page) 94%, transparent);
+  box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 12%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  scrollbar-width: thin;
+}
+
+/* On touch screens, a little more room between entries to tap them. */
+@media (pointer: coarse) {
+  .plx-toc li + li {
+    margin-top: 0.6rem;
+  }
+
+  .plx-toc li[data-depth="1"] + li {
+    margin-top: 0.75rem;
+  }
+}
+
+.plx-toc__actions {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--plx-rule-soft);
+}
+
+.plx-toc__top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--toc-rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--plx-gold) 5%, var(--plx-cream));
+  color: var(--plx-gold-ink);
+  font: 600 0.8125rem/1.25 var(--plx-font-body);
+  cursor: pointer;
+}
+
+.plx-toc__top:hover {
+  border-color: var(--plx-gold-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plx-toc-card,
+  .plx-toc-card__chevron,
+  d-toc > .plx-toc {
+    transition: none;
+  }
+}
+
+@media print {
+  .plx-toc-card,
+  .plx-toc--panel {
+    display: none !important;
+  }
+
+  d-article > d-toc:not([hidden]) {
+    display: block;
+    grid-column: text;
+    height: auto;
+    margin: 0 0 2rem;
+  }
+
+  d-toc > .plx-toc {
+    position: static;
+    width: auto;
+    padding: 0.8rem 0 0 0.5rem;
+    border: 0;
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+  }
+}

@@ -218,6 +218,7 @@ exclude:
   - docker-compose.yml
   - docker-compose-slim.yml
   - docs/
+  - explainers-src/ # explainer sources; bin/build-explainers writes posts/<slug>/
   - Gemfile
   - Gemfile.lock
   - LICENSE
@@ -300,7 +301,7 @@ jekyll-minifier:
   # breaking every spacing/positioning utility (e.g. .fixed-top -> broken navbar). Disable it.
   compress_css: false
   # JS minification is delegated to jekyll-terser (compress_javascript above is false).
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "assets/explainers/*"] # explainer scripts are built by bin/build-explainers
 
 # -----------------------------------------------------------------------------
 # Terser
