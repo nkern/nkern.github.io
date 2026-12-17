@@ -35,22 +35,21 @@ I am a
 <a href="https://www.stsci.edu/stsci-research/fellowships/nasa-hubble-fellowship-program/2023-nhfp-fellows#section-0067b060-4e8b-412b-ac69-c5a7a35e2e6b" target="_blank">NASA Hubble Fellow</a> based at the University of Michigan.
 I am a researcher working at the interface of astrophysics & cosmology and ML/AI for science.
 My research goals are to use next-generation telescopes to map the universe with unprecedented statistical precision, enabling us to tap into a trove of currently unharnessed cosmological information to fuel new discoveries.
-To do this, I develop novel algorithms and inference frameworks to robustly characterize weak signals in noisy, large-scale datasets.
-I am also actively involved in the development of new ML/AI tools for pushing the frontier of cosmological & astrophysical inference with large observational datasets and simulations.
+To do this, I develop novel algorithms and pipelines to robustly extract weak signals in noisy, contaminated datasets.
+I am also actively involved in the development of new ML/AI tools for pushing the frontier of cosmological & astrophysical inference with simulations and large-scale observational datasets.
 
 Some of the broad questions my research aims to address are:
 
-- How did the first stars, black holes, and galaxies form, and how did their radiative feedback impact the surrounding primordial hydrogen?
-- How do high-redshift observations of the universe fit with low-redshift observations, and how can they stress-test our cosmological model?
-- How can we robustly and optimally extract weak cosmological signals from noisy and systematics-contaminated data, and how can advances in machine learning / AI accelerate and enhance this process?
-- How can AI agents carry out scientific analyses that are causal, auditable, and reproducible end to end?
+- How did the first stars, black holes, and galaxies form, and how did their radiative feedback impact primordial hydrogen?
+- How do high-redshift observations of the universe fit with low-redshift observations, and how can they stress-test models of cosmological physics?
+- How can we robustly and optimally extract weak signals from noisy and systematics-contaminated data, and how can AI accelerate and enhance this process?
+- How can AI agents collaborate with humans to accelerate scientific discovery while maintaining rigorous scientific standards?
 
-I leverage data from <a href="https://reionization.org/" target="_blank">powerful radio telescopes</a>, and design novel, ML-driven analysis frameworks for addressing these questions.
+I leverage data from <a href="https://reionization.org/" target="_blank">powerful radio telescopes</a>, and design novel, AI-driven analysis frameworks for addressing these questions.
 Some of my <a href="/bayeslim">current work</a> is in developing the first fully end-to-end and differentiable Bayesian forward model for 21cm line intensity mapping telescopes that will reveal the universe's structure at early times.
-I am also <a href='/research'>working on</a> understanding how generative models can be reliably applied to statistical inference problems within the physical sciences, with a focus on generalization, model mis-specification, and robust probability density calibration for scientific inference.
+I am also <a href='https://arxiv.org/pdf/2610.37825' target="_blank">working on</a> understanding how generative models can be reliably applied to statistical inference problems within the physical sciences, with a focus on generalization, model mis-specification, and robust probability density calibration for scientific inference.
+Lastly, I am developing new tools to make AI agent driven science auditable and reproducible: charting a path for how science and knowledge production will be done in a human + AI agent future.
 
-More and more, my work asks how AI can change the way science itself gets done.
-I am pursuing two connected threads: generative models that are trustworthy enough to use as instruments for scientific inference, and causal, agentic pipelines that make analyses interpretable and reproducible by construction.
 
 {% comment %}
 AI for Science card: hidden until /ai-for-science/ is published. Delete these comment tags to show it.

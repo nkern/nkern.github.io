@@ -1,0 +1,318 @@
+# Papers on the research page's map (drawn by assets/js/research-map.js), oldest first.
+# topics: the stars a paper belongs to (ids from TOPICS in that script). led: true for papers I led;
+# when a star or area has more than three papers, the ones I led are listed first.
+- year: 2017
+  title: "Emulating Simulations of Cosmic Dawn for 21 cm Power Spectrum Constraints on Cosmology, Reionization, and X-Ray Heating"
+  authors: "Kern et al."
+  venue: "ApJ"
+  arxiv: "1705.04688"
+  led: true
+  topics: [emulators, gp, cosmicdawn, igm, pipelines, cosmoparams]
+- year: 2018
+  title: "The Astropy Project: Building an Open-science Project and Status of the v2.0 Core Package"
+  authors: "Astropy Collaboration"
+  venue: "AJ"
+  arxiv: "1801.02634"
+  topics: [pipelines]
+- year: 2018
+  title: "Results from EDGES High-band. II. Constraints on Parameters of Early Galaxies"
+  authors: "Monsalve et al."
+  venue: "ApJ"
+  arxiv: "1806.07774"
+  topics: [cosmicdawn, igm]
+- year: 2018
+  title: "Polarized redundant-baseline calibration for 21 cm cosmology without adding spectral structure"
+  authors: "Dillon et al."
+  venue: "MNRAS"
+  arxiv: "1712.07212"
+  topics: [calib]
+- year: 2019
+  title: "Optimizing sparse RFI prediction using deep learning"
+  authors: "Kerrigan et al."
+  venue: "MNRAS"
+  arxiv: "1902.08244"
+  topics: [dataq, deeplearning, hera]
+- year: 2019
+  title: "The HERA-19 Commissioning Array: Direction-dependent Effects"
+  authors: "Kohn et al."
+  venue: "ApJ"
+  arxiv: "1802.04151"
+  topics: [hera, foregrounds]
+- year: 2019
+  title: "A Roadmap for Astrophysics and Cosmology with High-Redshift 21 cm Intensity Mapping"
+  authors: "Parsons et al."
+  venue: "Astro2020 white paper"
+  arxiv: "1907.06440"
+  topics: [lim, cosmicdawn, cosmoparams]
+- year: 2019
+  title: "Mitigating Internal Instrument Coupling for 21 cm Cosmology. I. Temporal and Spectral Modeling in Simulations"
+  authors: "Kern et al."
+  venue: "ApJ"
+  arxiv: "1909.11732"
+  led: true
+  topics: [coupling, psest]
+- year: 2020
+  title: "Mitigating Internal Instrument Coupling for 21 cm Cosmology. II. A Method Demonstration with the Hydrogen Epoch of Reionization Array"
+  authors: "Kern et al."
+  venue: "ApJ"
+  arxiv: "1909.11733"
+  led: true
+  topics: [coupling, psest, hera]
+- year: 2020
+  title: "Absolute Calibration Strategies for the Hydrogen Epoch of Reionization Array and Their Impact on the 21 cm Power Spectrum"
+  authors: "Kern et al."
+  venue: "ApJ"
+  arxiv: "1910.12943"
+  led: true
+  topics: [calib, psest, hera, imaging]
+- year: 2020
+  title: "Redundant-baseline calibration of the hydrogen epoch of reionization array"
+  authors: "Dillon et al."
+  venue: "MNRAS"
+  arxiv: "2003.08399"
+  topics: [calib, hera]
+- year: 2020
+  title: "Detection of cosmic structures using the bispectrum phase. II. First results from application to cosmic reionization using the Hydrogen Epoch of Reionization Array"
+  authors: "Thyagarajan et al."
+  venue: "PRD"
+  arxiv: "2005.10275"
+  topics: [eorlimits, psest]
+- year: 2020
+  title: "Measuring HERA's Primary Beam in Situ: Methodology and First Results"
+  authors: "Nunhokee et al."
+  venue: "ApJ"
+  arxiv: "2005.12174"
+  topics: [hera]
+- year: 2020
+  title: "Quantifying EoR delay spectrum contamination from diffuse radio emission"
+  authors: "Lanman et al."
+  venue: "MNRAS"
+  arxiv: "1910.10573"
+  topics: [foregrounds, psest, pipelines]
+- year: 2020
+  title: "Imaging and Modeling Data from the Hydrogen Epoch of Reionization Array"
+  authors: "Carilli et al."
+  venue: "ApJS"
+  arxiv: "2002.07692"
+  topics: [imaging, foregrounds, hera]
+- year: 2020
+  title: "Foreground modelling via Gaussian process regression: an application to HERA data"
+  authors: "Ghosh et al."
+  venue: "MNRAS"
+  arxiv: "2004.06041"
+  topics: [gp, foregrounds, psest]
+- year: 2020
+  title: "Mapping the cosmic evolution of hydrogen: Analysis and inference techniques for next-generation 21 cm cosmology"
+  authors: "Kern"
+  venue: "PhD thesis, UC Berkeley"
+  led: true
+  topics: [psest, calib, coupling, emulators, gp, cosmicdawn, cosmoparams]
+- year: 2021
+  title: "Gaussian process foreground subtraction and power spectrum estimation for 21 cm cosmology"
+  authors: "Kern & Liu"
+  venue: "MNRAS"
+  arxiv: "2010.15892"
+  led: true
+  topics: [gp, foregrounds, psest]
+- year: 2021
+  title: "DAYENU: a simple filter of smooth foregrounds for intensity mapping power spectra"
+  authors: "Ewall-Wice et al."
+  venue: "MNRAS"
+  arxiv: "2004.11397"
+  topics: [foregrounds, lim, psest, pipelines]
+- year: 2021
+  title: "Understanding the HERA Phase I receiver system with simulations and its impact on the detectability of the EoR delay power spectrum"
+  authors: "Fagnoni et al."
+  venue: "MNRAS"
+  arxiv: "1908.02383"
+  topics: [coupling, hera]
+- year: 2021
+  title: "Effects of model incompleteness on the drift-scan calibration of radio telescopes"
+  authors: "Gehlot et al."
+  venue: "MNRAS"
+  arxiv: "2104.12240"
+  topics: [calib, hera]
+- year: 2021
+  title: "Methods of Error Estimation for Delay Power Spectra in 21 cm Cosmology"
+  authors: "Tan et al."
+  venue: "ApJS"
+  arxiv: "2103.09941"
+  topics: [psest, eorlimits]
+- year: 2021
+  title: "A Real Time Processing system for big data in astronomy: Applications to HERA"
+  authors: "La Plante et al."
+  venue: "Astronomy & Computing"
+  arxiv: "2104.03990"
+  topics: [pipelines, dataq, hera]
+- year: 2022
+  title: "First Results from HERA Phase I: Upper Limits on the Epoch of Reionization 21 cm Power Spectrum"
+  authors: "HERA Collaboration (lead author: Kern)"
+  venue: "ApJ"
+  arxiv: "2108.02263"
+  led: true
+  topics: [eorlimits, psest, coupling, calib, dataq]
+- year: 2022
+  title: "HERA Phase I Limits on the Cosmic 21 cm Signal: Constraints on Astrophysics and Cosmology during the Epoch of Reionization"
+  authors: "HERA Collaboration"
+  venue: "ApJ"
+  arxiv: "2108.07282"
+  topics: [igm, cosmicdawn, eorlimits, cosmoparams]
+- year: 2022
+  title: "Validation of the HERA Phase I Epoch of Reionization 21 cm Power Spectrum Software Pipeline"
+  authors: "Aguirre et al."
+  venue: "ApJ"
+  arxiv: "2104.09547"
+  topics: [pipelines, psest, eorlimits]
+- year: 2022
+  title: "Automated Detection of Antenna Malfunctions in Large-N Interferometers: A Case Study With the Hydrogen Epoch of Reionization Array"
+  authors: "Storer et al."
+  venue: "Radio Science"
+  arxiv: "2109.12733"
+  topics: [dataq, hera]
+- year: 2022
+  title: "SKA-low intensity mapping pathfinder updates: deeper 21 cm power spectrum limits from improved analysis frameworks"
+  authors: "Barry et al."
+  venue: "JATIS"
+  arxiv: "2110.06173"
+  topics: [eorlimits, lim, psest]
+- year: 2022
+  title: "Simulations of primary beam effects on the cosmic bispectrum phase observed with the Hydrogen Epoch of Reionization Array"
+  authors: "Charles et al."
+  venue: "MNRAS"
+  arxiv: "2112.12765"
+  topics: [coupling, psest]
+- year: 2022
+  title: "Direct Optimal Mapping for 21 cm Cosmology: A Demonstration with the Hydrogen Epoch of Reionization Array"
+  authors: "Xu et al."
+  venue: "ApJ"
+  arxiv: "2204.06021"
+  topics: [imaging, foregrounds]
+- year: 2022
+  title: "The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package"
+  authors: "Astropy Collaboration"
+  venue: "ApJ"
+  arxiv: "2206.14220"
+  topics: [pipelines]
+- year: 2022
+  title: "The Impact of Beam Variations on Power Spectrum Estimation for 21 cm Cosmology. I. Simulations of Foreground Contamination for HERA"
+  authors: "Kim et al."
+  venue: "ApJ"
+  arxiv: "2210.16421"
+  topics: [calib, foregrounds, psest]
+- year: 2023
+  title: "Improved Constraints on the 21 cm EoR Power Spectrum and the X-Ray Heating of the IGM with HERA Phase I Observations"
+  authors: "HERA Collaboration"
+  venue: "ApJ"
+  arxiv: "2210.04912"
+  topics: [eorlimits, igm, cosmicdawn, psest, coupling]
+- year: 2023
+  title: "The Impact of Beam Variations on Power Spectrum Estimation for 21 cm Cosmology. II. Mitigation of Foreground Systematics for HERA"
+  authors: "Kim et al."
+  venue: "ApJ"
+  arxiv: "2307.12826"
+  topics: [calib, psest, foregrounds]
+- year: 2023
+  title: "On the use of temporal filtering for mitigating galactic synchrotron calibration bias in 21 cm reionization observations"
+  authors: "Charles et al."
+  venue: "MNRAS"
+  arxiv: "2302.00269"
+  topics: [calib, foregrounds]
+- year: 2023
+  title: "Characterization of inpaint residuals in interferometric measurements of the epoch of reionization"
+  authors: "Pagano et al."
+  venue: "MNRAS"
+  arxiv: "2210.14927"
+  topics: [psest, dataq]
+- year: 2023
+  title: "Impact of instrument and data characteristics in the interferometric reconstruction of the 21 cm power spectrum"
+  authors: "Gorce et al."
+  venue: "MNRAS"
+  arxiv: "2210.03721"
+  topics: [psest, foregrounds]
+- year: 2023
+  title: "Bayesian jackknife tests with a small number of subsets: application to HERA 21 cm power spectrum upper limits"
+  authors: "Wilensky et al."
+  venue: "MNRAS"
+  arxiv: "2210.17351"
+  topics: [bayessys, eorlimits, dataq, pipelines]
+- year: 2023
+  title: "Search for the Epoch of Reionization with HERA: upper limits on the closure phase delay power spectrum"
+  authors: "Keller et al."
+  venue: "MNRAS"
+  arxiv: "2302.07969"
+  topics: [eorlimits, psest]
+- year: 2023
+  title: "Direct Optimal Mapping Image Power Spectrum and its Window Functions"
+  authors: "Xu et al."
+  venue: "arXiv"
+  arxiv: "2311.10711"
+  topics: [imaging, psest]
+- year: 2023
+  title: "Bayesian estimation of cross-coupling and reflection systematics in 21cm array visibility data"
+  authors: "Murphy et al."
+  venue: "arXiv"
+  arxiv: "2312.03697"
+  topics: [coupling, bayessys]
+- year: 2023
+  title: "matvis: A matrix-based visibility simulator for fast forward modelling of many-element 21 cm arrays"
+  authors: "Kittiwisit et al."
+  venue: "arXiv"
+  arxiv: "2312.09763"
+  topics: [fwdmodels, pipelines]
+- year: 2024
+  title: "Hydrogen Epoch of Reionization Array (HERA) Phase II Deployment and Commissioning"
+  authors: "Berkhout et al."
+  venue: "arXiv"
+  arxiv: "2401.04304"
+  topics: [hera, dataq]
+- year: 2024
+  title: "Mitigating calibration errors from mutual coupling with time-domain filtering of 21 cm cosmological radio observations"
+  authors: "Charles, Kern et al."
+  venue: "arXiv"
+  arxiv: "2407.20923"
+  topics: [coupling, calib]
+- year: 2024
+  title: "A Generalized Method for Characterizing 21-cm Power Spectrum Signal Loss from Temporal Filtering of Drift-scanning Visibilities"
+  authors: "Pascua et al."
+  venue: "arXiv"
+  arxiv: "2410.01872"
+  topics: [psest, coupling]
+- year: 2025
+  title: "A Differentiable, End-to-End Forward Model for 21 cm Cosmology: Estimating the Foreground, Instrument, and Signal Joint Posterior"
+  authors: "Kern"
+  venue: "MNRAS"
+  arxiv: "2504.07090"
+  led: true
+  topics: [fwdmodels, bayessys, lim, foregrounds, pipelines, calib]
+- year: 2025
+  title: "Exploring One-point Statistics in HERA Phase I Data: Effects of Foregrounds and Systematics on Measuring One-Point Statistics"
+  authors: "Kim, Hewitt, Kern et al."
+  venue: "ApJ"
+  arxiv: "2511.02190"
+  topics: [imaging, foregrounds, lim]
+- year: 2025
+  title: "First Results from HERA Phase II"
+  authors: "HERA Collaboration"
+  venue: "arXiv"
+  arxiv: "2511.21289"
+  topics: [eorlimits, cosmicdawn, coupling, hera, psest, dataq]
+- year: 2026
+  title: "Robust Density Estimation with Score Based Generative Modeling"
+  authors: "Pan & Kern"
+  venue: "ML for Physical Sciences"
+  arxiv: "2610.37825"
+  led: true
+  topics: [diffusion, generalization, density, emulators, deeplearning, pipelines, cosmoparams]
+- year: 2026
+  title: "A flash before dawn: 21 cm signatures of transient reionization from supermassive Pop III stars"
+  authors: "Kern, Bansal & Huterer"
+  venue: "arXiv"
+  arxiv: "2611.16006"
+  led: true
+  topics: [transient, cosmicdawn, igm, cosmoparams]
+- year: 2026
+  title: "Transient early reionization allows for a high optical depth while remaining consistent with kSZ measurements"
+  authors: "Bansal, Kern & Huterer"
+  venue: "arXiv"
+  arxiv: "2611.16005"
+  topics: [transient, cosmicdawn, cosmoparams]

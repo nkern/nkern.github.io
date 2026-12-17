@@ -613,3 +613,268 @@ body {
     object-position: 14% 46%; /* keep the glowing limb in frame on phones */
   }
 }
+
+/* ---- Research page map (assets/js/research-map.js): a star-chart plate of research topics, with the
+   papers behind the clicked star or constellation listed underneath. One sun-gold accent. */
+.rmap {
+  --rm-star: #18181c;
+  --rm-grat: #efeff2;
+  --rm-gold: #9a6300;
+  --rm-gold-wash: rgba(154, 99, 0, 0.13);
+  margin: 0 0 1.5rem;
+}
+html[data-theme="dark"] .rmap {
+  --rm-star: #f2efe6;
+  --rm-grat: #28282c;
+  --rm-gold: #e8b13a;
+  --rm-gold-wash: rgba(232, 177, 58, 0.17);
+}
+.rmap .rmap-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem; /* body size, just bold */
+  font-weight: 700;
+  line-height: 1.6;
+}
+.rmap :focus-visible {
+  outline: 2px solid var(--rm-gold);
+  outline-offset: 2px;
+}
+.rmap-plate svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rmap-plate svg:focus {
+  outline: none; /* stars and names show their own focus ring */
+}
+.rmap .grat path {
+  fill: none;
+  stroke: var(--rm-grat);
+  stroke-width: 1;
+}
+/* atlas border: double frame, graduated scale, degrees down the left and hours (Roman numerals) along the top */
+.rmap .scale .neat,
+.rmap .scale .tick {
+  fill: none;
+  stroke: var(--global-text-color-light);
+  stroke-opacity: 0.32;
+  stroke-width: 0.8;
+}
+.rmap .scale text {
+  fill: var(--global-text-color-light);
+  fill-opacity: 0.8;
+  font-family: Georgia, "Times New Roman", serif;
+  paint-order: stroke; /* sits on its grid line like an engraved label */
+  stroke: var(--global-bg-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rmap .scale .dec {
+  font-style: italic;
+}
+.rmap .scale .ra {
+  letter-spacing: 0.06em;
+}
+.rmap .edge {
+  fill: none;
+  stroke: var(--rm-star);
+  stroke-opacity: 0.26;
+  stroke-width: 1;
+  transition:
+    stroke 0.2s,
+    stroke-opacity 0.2s,
+    opacity 0.2s;
+}
+.rmap .edge.extra {
+  stroke-opacity: 0.07; /* every other pair of topics that share a paper */
+  stroke-width: 0.8;
+}
+.rmap .edge.lit {
+  stroke: var(--rm-gold);
+  stroke-opacity: 0.85;
+}
+.rmap .star {
+  cursor: pointer;
+  outline: none;
+}
+.rmap .ready .star {
+  transition: opacity 0.25s;
+}
+.rmap .star .hit {
+  fill: transparent;
+}
+.rmap .star .halo {
+  fill: var(--rm-gold-wash);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.rmap .star .dot {
+  fill: var(--rm-star);
+}
+.rmap .ready .star .dot {
+  transition:
+    r 0.35s,
+    fill 0.2s;
+}
+/* Every topic label is always shown, light and faint; labels of the highlighted stars turn solid. */
+.rmap .star text {
+  fill: var(--global-text-color);
+  fill-opacity: 0.5;
+  font-family: var(--pm-sans);
+  font-weight: 300;
+  pointer-events: none;
+  paint-order: stroke; /* keeps labels clear of the lines */
+  stroke: var(--global-bg-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rmap .ready .star text {
+  transition:
+    fill 0.2s,
+    fill-opacity 0.2s;
+}
+.rmap .dim .star.on text,
+.rmap .star:hover text,
+.rmap .star:focus-visible text {
+  fill-opacity: 0.9;
+  font-weight: 400;
+}
+.rmap .star:hover .halo,
+.rmap .star:focus-visible .halo {
+  opacity: 1;
+}
+.rmap .star:focus-visible .halo {
+  stroke: var(--rm-gold);
+  stroke-width: 1;
+}
+.rmap .dim .star:not(.on) {
+  opacity: 0.2;
+}
+.rmap .dim .edge:not(.lit):not(.inarea) {
+  opacity: 0.25;
+}
+.rmap .edge.tree.inarea {
+  stroke-opacity: 0.42;
+}
+.rmap .edge.extra.inarea {
+  stroke-opacity: 0.16;
+}
+.rmap .star.sel .dot {
+  fill: var(--rm-gold);
+}
+.rmap .star.sel .halo {
+  opacity: 1;
+}
+.rmap .star.sel text {
+  fill: var(--rm-gold);
+  fill-opacity: 1;
+  font-weight: 600;
+}
+.rmap .cname {
+  font-family: var(--pm-sans);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  fill: var(--global-text-color);
+  fill-opacity: 0.66;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.3s;
+  paint-order: stroke; /* lit links pass behind the name */
+  stroke: var(--global-bg-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rmap .cname:hover,
+.rmap .cname:focus-visible,
+.rmap .cname.sel {
+  fill: var(--rm-gold);
+  fill-opacity: 1;
+}
+.rmap .dim .cname:not(.sel) {
+  opacity: 0.45;
+}
+/* papers behind the clicked star or constellation: one line, three papers, "See more" for the rest */
+.rmap-detail:not(:empty) {
+  margin-top: 1.1rem;
+}
+.rmap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin: 0;
+  line-height: 1.4;
+}
+.rmap-name {
+  font-weight: 600;
+}
+.rmap-count {
+  color: var(--global-text-color-light);
+}
+.rmap-count::before {
+  content: "|";
+  margin-right: 0.6rem;
+  color: var(--global-divider-color);
+}
+.rmap-papers {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.rmap-papers li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 2px 12px;
+  padding-block: 10px;
+  border-top: 1px solid var(--global-divider-color);
+  line-height: 1.45;
+}
+.rmap-papers li[hidden] {
+  display: none;
+}
+.rmap-yr {
+  padding-top: 2px;
+  color: var(--global-text-color-light);
+  font-family: var(--pm-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.rmap-ttl {
+  color: var(--global-text-color);
+  font-size: 15px;
+}
+a.rmap-ttl:hover {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+.rmap-by {
+  grid-column: 2;
+  color: var(--global-text-color-light);
+  font-size: 13px;
+}
+.rmap-more {
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--global-theme-color);
+  font-size: 14px;
+  cursor: pointer;
+}
+.rmap-more:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rmap .star,
+  .rmap .star .dot,
+  .rmap .edge,
+  .rmap .cname,
+  .rmap .star .halo,
+  .rmap .ready .star text {
+    transition: none;
+  }
+}
