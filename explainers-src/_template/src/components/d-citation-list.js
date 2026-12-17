@@ -1,5 +1,6 @@
 // Copyright 2018 The Distill Template Authors
 // Modifications copyright 2026 Parallax: themed reference titles.
+// Modifications copyright 2026 Nicholas Kern: a smaller, tighter reference list.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,6 +23,12 @@ d-citation-list {
 
 d-citation-list .references {
   grid-column: text;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+d-citation-list .references > li {
+  margin-bottom: 0.6em;
 }
 
 d-citation-list .references .title {

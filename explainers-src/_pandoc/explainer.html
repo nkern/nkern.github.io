@@ -23,12 +23,19 @@ $endif$
   <!-- The template sets the site's light or dark theme while it loads, so it comes first. -->
   <script src="$asset-base$template.v2.js"></script>
   <script src="$asset-base$figures.v1.js"></script>
+  <!-- The icon fonts of the rest of the site (same versions and hashes), for the link badges. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
   <style>
     /* Equation references, and helpers for widgets: a row of controls and a line of readout. */
     a.eq-ref { white-space: nowrap; }
     figure.widget .widget-mount { min-height: 2rem; }
     .widget-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-bottom: 0.75rem; }
     .widget-readout { margin: 0 0 0.5rem; font-size: 14px; color: var(--plx-ink-1); }
+    /* "← posts", just below the header */
+    d-title .back-to-posts { grid-column: text; justify-self: start; margin: -1.25rem 0 1.75rem; font-size: 14px; color: var(--plx-ink-2); text-decoration: none; }
+    d-title .back-to-posts:hover { color: var(--plx-link-text); }
+    @media (min-width: 768px) { d-title .back-to-posts { margin-top: -3rem; margin-bottom: 2.5rem; } }
   </style>
 $for(css)$
   <link rel="stylesheet" href="$css$">
@@ -46,6 +53,7 @@ $endfor$
   </d-front-matter>
 
   <d-title>
+    <a class="back-to-posts" href="$posts-url$">← posts</a>
     <h1>$title$</h1>
 $if(description)$
     <p>$description$</p>

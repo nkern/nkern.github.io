@@ -2,7 +2,8 @@
 // Modifications copyright 2026 Parallax: Parallax journal default, British
 // long dates, url/journal/githubPath/license from article front matter, and
 // core/corresponding/email author marks.
-// Modifications copyright 2026 Nicholas Kern: cited under the site's name; US dates.
+// Modifications copyright 2026 Nicholas Kern: cited under the site's name; US dates;
+// tags and links for the byline.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -110,6 +111,14 @@ export function mergeFromYMLFrontmatter(target, source) {
   target.password = source.password;
   if (source.doi) {
     target.doi = source.doi;
+  }
+  // For the byline: tags [{"name", "url"}] and links [{"name", "url", "icon"}]
+  // (the icon is a Font Awesome or Academicons class, such as "ai ai-arxiv").
+  if (Array.isArray(source.tags)) {
+    target.tags = source.tags.filter(item => item && item.name);
+  }
+  if (Array.isArray(source.links)) {
+    target.links = source.links.filter(item => item && item.url);
   }
   // Optional Parallax additions to the JSON front matter:
   //   "url": canonical address, used in the citation block and BibTeX

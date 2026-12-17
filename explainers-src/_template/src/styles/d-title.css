@@ -2,6 +2,7 @@
  * Copyright 2018 The Distill Template Authors
  * Modifications copyright 2026 Parallax: article header in the style of
  * www.parallx.ai (gold eyebrow, display-serif title, muted dek).
+ * Modifications copyright 2026 Nicholas Kern: a slightly smaller title.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,7 +39,7 @@ d-title h1 {
   grid-column: text;
   margin: 0 0 1.5rem;
   font-family: var(--plx-font-display);
-  font-size: clamp(38px, 5.4vw, 64px);
+  font-size: clamp(34px, 4.8vw, 56px); /* upstream clamp(38px, 5.4vw, 64px) */
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.045em;

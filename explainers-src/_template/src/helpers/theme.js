@@ -14,9 +14,10 @@
 
 // Light and dark themes, shared with the rest of the site. The al-folio site
 // keeps the reader's choice in localStorage "theme" ("light", "dark" or
-// "system", the default), so an article opens in the theme the blog was in,
-// and a change made on an article carries back to the blog. The dark theme
-// is the "dark" class on <html> (brand-tokens.css).
+// "system"; with none stored, the site and these pages are light), so an
+// article opens in the theme the blog was in, and a change made on an
+// article carries back to the blog. The dark theme is the "dark" class on
+// <html> (brand-tokens.css).
 
 const KEY = 'theme';
 const SETTINGS = ['system', 'light', 'dark'];
@@ -24,9 +25,9 @@ const SETTINGS = ['system', 'light', 'dark'];
 function stored() {
   try {
     const value = window.localStorage.getItem(KEY);
-    return SETTINGS.includes(value) ? value : 'system';
+    return SETTINGS.includes(value) ? value : 'light';
   } catch (_) {
-    return 'system';
+    return 'light';
   }
 }
 

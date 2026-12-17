@@ -46,6 +46,12 @@ authors:
         url: https://example.org
 bibliography: ../../_bibliography/papers.bib # relative to the post
 tags: [explainer]
+links: # optional badges in the byline, two to a line
+  - https://arxiv.org/abs/2010.15892 # arXiv icon, "2010.15892"
+  - https://github.com/BayesLIM/emupy # GitHub icon, "emupy"
+  - name: Slides # or set the name, and the icon (a Font Awesome or Academicons class)
+    url: https://example.org/talk.pdf
+    icon: fa-solid fa-person-chalkboard
 toc: true # the table of contents (default true)
 image: https://nkern.github.io/posts/my-slug/figures/card.png # optional link-preview image
 macros: # optional KaTeX macros
@@ -54,7 +60,7 @@ permalink: /posts/my-slug/ # optional; this is the default
 ---
 ```
 
-As for any post, the date comes from the file name unless `date:` sets it.
+As for any post, the date comes from the file name unless `date:` sets it. `links:` works the same way in ordinary posts. A badge's icon and name follow from its address unless given: arXiv links show the arXiv logo and number, GitHub links the GitHub logo and repository, DOI links the DOI logo, and anything else a link icon and the host name.
 
 ## Markdown
 

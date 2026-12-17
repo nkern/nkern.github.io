@@ -2,6 +2,8 @@
 // Modifications copyright 2026 Parallax: authors as one block with
 // contribution marks, affiliations and date on the side; British dates; DOI
 // shown only when the article has one.
+// Modifications copyright 2026 Nicholas Kern: one line of author, tags, links
+// (as badges) and date, as on the site's other posts.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -86,31 +88,45 @@ export function bylineTemplate(frontMatter) {
       : (corresponding.length > 1 ? 'Corresponding authors' : 'Corresponding author')}</span>`);
   }
 
+  const tags = frontMatter.tags || [];
+  const links = frontMatter.links || [];
+  const plural = (n, one, many) => n === 1 ? one : many;
+
+  // One line, as on the site's other posts (_layouts/post.liquid): authors,
+  // affiliations, tags, links, date and DOI, spread across the text column.
   return `
   <div class="byline">
-    <div class="byline-authors">
-      <h3>${authors.length === 1 ? 'Author' : 'Authors'}</h3>
+    <div class="byline-item byline-authors">
+      <h3>${plural(authors.length, 'Author', 'Authors')}</h3>
       ${groups.map(group => `<p>${names(group)}</p>`).join('')}
     </div>
-    <div class="byline-meta">
-      ${affiliations.length ? `
-      <div class="byline-affiliations">
-        <h3>${affiliations.length === 1 ? 'Affiliation' : 'Affiliations'}</h3>
-        ${affiliations.map((affiliation, i) => `
-        <p>${numbered ? `<sup>${i + 1}</sup>` : ''}${link(affiliation.name, affiliation.url)}</p>`).join('')}
-      </div>` : ''}
-      <div class="byline-published">
-        <h3>Published</h3>
-        ${frontMatter.publishedDate ? `
-        <p>${frontMatter.publishedDateLong}</p>` : `
-        <p><em>Not published yet.</em></p>`}
-      </div>
-      ${frontMatter.doi ? `
-      <div class="byline-doi">
-        <h3>DOI</h3>
-        <p><a href="https://doi.org/${frontMatter.doi}">${frontMatter.doi}</a></p>
-      </div>` : ''}
+    ${affiliations.length ? `
+    <div class="byline-item byline-affiliations">
+      <h3>${plural(affiliations.length, 'Affiliation', 'Affiliations')}</h3>
+      ${affiliations.map((affiliation, i) => `
+      <p>${numbered ? `<sup>${i + 1}</sup>` : ''}${link(affiliation.name, affiliation.url)}</p>`).join('')}
+    </div>` : ''}
+    ${tags.length ? `
+    <div class="byline-item byline-tags">
+      <h3>Tags</h3>
+      <p class="byline-tag-list">${tags.map(tag => link('#' + tag.name, tag.url)).join('')}</p>
+    </div>` : ''}
+    ${links.length ? `
+    <div class="byline-item byline-links">
+      <h3>Links</h3>
+      <p class="link-badges">${links.map((item, i) => `<a class="link-badge" href="${item.url}"><span class="link-badge__icon"><i class="${item.icon || 'fa-solid fa-link'}" aria-hidden="true"></i></span><span class="link-badge__text">${item.name || item.url}</span></a>${i % 2 === 1 && i < links.length - 1 ? '<br>' : ''}`).join('')}</p>
+    </div>` : ''}
+    <div class="byline-item byline-published">
+      <h3>Published</h3>
+      ${frontMatter.publishedDate ? `
+      <p>${frontMatter.publishedDateLong}</p>` : `
+      <p><em>Not published yet.</em></p>`}
     </div>
+    ${frontMatter.doi ? `
+    <div class="byline-item byline-doi">
+      <h3>DOI</h3>
+      <p><a href="https://doi.org/${frontMatter.doi}">${frontMatter.doi}</a></p>
+    </div>` : ''}
     ${notes.length ? `
     <p class="byline-notes">${notes.join(' ')}</p>` : ''}
   </div>

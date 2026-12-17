@@ -2,6 +2,7 @@
  * Copyright 2018 The Distill Template Authors
  * Modifications copyright 2026 Parallax: long-form typography adapted from
  * the prose styles of www.parallx.ai; section numbers and cross-references.
+ * Modifications copyright 2026 Nicholas Kern: the margin (asides, footnotes, contents) from 1280px, for a wider text column.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -829,7 +830,7 @@ d-article a.plx-link .plx-link__icon {
 }
 
 
-/* Footnotes in the margin (src/helpers/sidenotes.js): from 1150px, every
+/* Footnotes in the margin (src/helpers/sidenotes.js): from 1280px, every
    footnote is also set beside its mark, in the right margin. Notes longer
    than six lines are cut short and unroll while pointed at, over whatever
    is below them. */
@@ -838,7 +839,7 @@ d-article > .plx-sidenotes {
   display: none;
 }
 
-@media (min-width: 1150px) {
+@media (min-width: 1280px) {
   d-article > .plx-sidenotes {
     display: block;
     grid-column: text;

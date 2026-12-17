@@ -8,8 +8,9 @@ This is a copy of the [Parallax article template](https://github.com/parallx-ai/
 
 - **No Parallax branding.** The name, wordmark, logos, favicon and Inter font are removed. The Parallax name and logos are not covered by the code licence.
 - **The site's header and footer.** `src/distill-components/site-brand.js` holds the site name, the tabs (blog, home), the footer text and the journal name. `distill-header-template.js` and `distill-footer-template.js` lay them out like the site's navbar and footer.
-- **The site's theme.** `src/helpers/theme.js` reads and writes the same `localStorage` key as the main site (`theme`: `system`, `light` or `dark`), so the two stay in step. The header has the same three-way toggle.
+- **The site's theme.** `src/helpers/theme.js` reads and writes the same `localStorage` key as the main site (`theme`: `system`, `light` or `dark`), so the two stay in step. With nothing stored, both are light. The header has the same three-way toggle.
 - **The site's colours and fonts.** `src/styles/brand-tokens.css` and `src/styles/article-tokens.css` (renamed from `parallax-tokens.css`) set the CSS variables. Internal names (`--plx-*`, `plx`) are kept, so upstream changes still merge.
+- **A wider text column.** 816px instead of 680px (`--plx-text-width` in `article-tokens.css`). The margin notes, margin footnotes and contents list need a 1280px window instead of 1100–1150px, so the margin stays as wide as upstream.
 - **Only the HTML route.** The LaTeX converter, the CLI, the dev server, the examples and the build-time transforms are left out.
 
 ## Building

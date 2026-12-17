@@ -98,6 +98,8 @@ module Explainer
       "--metadata", "url=#{site_url}#{doc.url}",
       "--metadata", "source=#{doc.relative_path}",
       "--variable", "asset-base=#{baseurl}/assets/explainers/",
+      "--variable", "posts-url=#{baseurl}/posts/",
+      "--metadata", "tag-base=#{baseurl}/posts/tag/",
     ]
     html, log, status = Open3.capture3(*command, :chdir => asset_dir(doc) || File.dirname(doc.path))
     log.each_line { |line| Jekyll.logger.warn("Explainer:", "#{doc.relative_path}: #{line.strip}") unless line.strip.empty? }

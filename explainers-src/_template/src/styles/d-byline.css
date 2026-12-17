@@ -3,6 +3,8 @@
  * Modifications copyright 2026 Parallax: authors as one block with
  * contribution marks, affiliations and date on the side; typography and
  * colours.
+ * Modifications copyright 2026 Nicholas Kern: one line of authors, tags,
+ * links (as badges) and date, as on the site's other posts.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,17 +30,19 @@ d-byline {
   color: var(--plx-ink-1);
 }
 
-/* Authors take the room; affiliations and date sit on the side. */
+/* One line: authors, affiliations, tags, links, date and DOI, spread across
+   the text column (stacked on phones), as on the site's other posts. */
 d-byline .byline {
   grid-column: text;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.1rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.85rem 2rem;
 }
 
-@media(min-width: 600px) {
+@media(max-width: 599px) {
   d-byline .byline {
-    grid-template-columns: minmax(0, 1fr) fit-content(15rem);
+    flex-direction: column;
   }
 }
 
@@ -87,34 +91,82 @@ d-byline sup {
   font-variant-numeric: lining-nums;
 }
 
-d-byline .byline-meta {
-  display: grid;
-  align-content: start;
-  gap: 0.85rem;
-}
-
-/* Affiliations, date and DOI are set in the text face, at the captions'
-   size; the small labels above them stay in the interface face. */
-d-byline .byline-meta p {
+/* Affiliations, tags, date and DOI are set in the text face, at the
+   captions' size; the small labels above them stay in the interface face. */
+d-byline .byline-item:not(.byline-authors) p {
   font-family: var(--plx-font-text);
   font-size: 15px;
   line-height: 1.5;
+}
+
+/* Tags and link badges two to a line, then onto the next. The badges are
+   inline boxes with a line break after every second one (d-byline.js), so
+   the column is only as wide as its widest line. */
+d-byline .byline-tag-list {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 0.7em;
+}
+
+d-byline .byline-tag-list a,
+d-article d-byline .byline-tag-list a {
+  color: var(--plx-link-text);
+}
+
+d-byline .byline-item p.link-badges {
+  margin-top: 0.2rem;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* A link as a badge: its icon in a shaded cell, then its name, in one
+   outlined box. */
+d-byline .link-badge {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0 6px 6px 0;
+  overflow: hidden;
+  vertical-align: top;
+  border: 1px solid var(--plx-badge-border);
+  border-radius: 5px;
+  color: var(--plx-ink-1);
+  font-family: var(--plx-font-body);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: nowrap;
+}
+
+d-byline .link-badge__icon {
+  display: flex;
+  align-items: center;
+  padding: 0 0.45em;
+  border-right: 1px solid var(--plx-badge-border);
+  background: var(--plx-badge-bg);
+  color: var(--plx-ink);
+  font-size: 13px;
+}
+
+d-byline .link-badge__text {
+  padding: 0 0.55em;
+}
+
+d-byline a.link-badge:hover,
+d-article d-byline a.link-badge:hover {
+  border-color: var(--plx-link-text);
+  color: var(--plx-link-text);
+  text-decoration: none;
+}
+
+d-byline a.link-badge:hover .link-badge__icon {
+  border-right-color: var(--plx-link-text);
 }
 
 d-byline .byline-affiliations sup {
   margin: 0 0.25em 0 0;
 }
 
-@media(max-width: 599px) {
-  d-byline .byline-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem 2.5rem;
-  }
-}
-
 d-byline .byline-notes {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   font-family: var(--plx-font-text);
   font-size: 13px;
   line-height: 1.5;

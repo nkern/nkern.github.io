@@ -45,7 +45,10 @@
   --plx-nav-height: 59px;
   /* The text column keeps this width until the window is too narrow for it
      and its padding; only then does it narrow (styles-layout.css). */
-  --plx-text-width: 680px;
+  --plx-text-width: 816px; /* upstream 680px, widened 20% */
+  /* Link badges in the byline, as on the site's posts. */
+  --plx-badge-border: #d0d7de;
+  --plx-badge-bg: #f6f8fa;
   /* Room on each side of the text for wider figures: twice this, each side,
      for figures across the page (shrinks first when space runs short). */
   --plx-outset: 92px;
@@ -62,6 +65,8 @@
 /* The dark theme. html.dark outranks the chart colours' :root rule, which
    comes later in the styles. */
 html.dark {
+  --plx-badge-border: #3d3d42;
+  --plx-badge-bg: #26262a;
   --plx-page: #1c1c1d;
   --plx-white: #242427;
 

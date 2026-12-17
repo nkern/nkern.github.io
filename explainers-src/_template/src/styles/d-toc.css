@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Parallax
+ * Modifications copyright 2026 Nicholas Kern: the margin (asides, footnotes, contents) from 1280px, for a wider text column.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,7 +17,7 @@
 
 /*
  * Contents, after the reading menu of parallx.ai: a dashed gold track with
- * a node per section. Where the left margin has room (1150px and wider) it
+ * a node per section. Where the left margin has room (1280px and wider) it
  * sits there beside the opening of the article; once it has scrolled away
  * it folds into a card in the top left corner naming
  * the section being read. The card opens the same list as a panel below it
@@ -219,7 +220,7 @@ d-article > d-toc {
   display: none;
 }
 
-@media (min-width: 1150px) {
+@media (min-width: 1280px) {
   d-article > d-toc:not([hidden]) {
     display: block;
     grid-column: screen-start / text-start;

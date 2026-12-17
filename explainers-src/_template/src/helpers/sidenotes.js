@@ -1,4 +1,5 @@
 // Copyright 2026 Parallax
+// Modifications copyright 2026 Nicholas Kern: the margin (asides, footnotes, contents) from 1280px, for a wider text column.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,7 +16,7 @@
 /*
   Footnotes in the margin. Every footnote of the article is also shown in
   the right margin, level with its mark, where the window has room for it
-  (the stylesheet decides: 1150px and wider); the list at the end of the
+  (the stylesheet decides: 1280px and wider); the list at the end of the
   article keeps them all too. A note longer than a few lines is cut short
   and unrolls while the pointer is on it or on its mark. Notes never
   overlap each other, nor a figure that reaches into the margin: they move

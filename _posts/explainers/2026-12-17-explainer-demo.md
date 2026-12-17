@@ -12,6 +12,9 @@ authors:
     #     url: https://example.org
 bibliography: ../../_bibliography/papers.bib # relative to this file
 tags: [explainer]
+links: # badges in the byline: bare URLs, or {name, url, icon}
+  - https://arxiv.org/abs/1705.04688
+  - https://github.com/BayesLIM/emupy
 ---
 
 
@@ -87,9 +90,7 @@ A toy signal $\Delta^2(k) = A\,(k/k_0)^{n}$ with $k_0 = 0.2\,h\,\mathrm{Mpc}^{-1
 
 Real analyses are much harder than this toy suggests. Instrument systematics such as internal reflections and cross-coupling spread foreground power to higher $k$, and these have to be modelled and removed first [@{2020ApJ...888...70K}]. @{2021MNRAS.501.1463K} treat foreground subtraction as Gaussian process regression. Upper limits like those from HERA [-@{2023ApJ...945..124H}] already rule out some models of how the early intergalactic medium was heated.
 
-::: {.l-page}
 > **The idea in one line.** A power spectrum compresses a map that is too noisy to make into a few numbers per $k$ bin, and each of those numbers can be measured.
-:::
 
 # Turning limits into physics {#sec-inference}
 

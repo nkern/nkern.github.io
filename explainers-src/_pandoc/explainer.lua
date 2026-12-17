@@ -698,6 +698,46 @@ function Pandoc(doc)
   if meta.date then fm.published = long_date(stringify(meta.date)) end
   if meta.url then fm.url = stringify(meta.url) end
   if meta.github then fm.githubPath = stringify(meta.github) end
+  -- tags, each linked to its page on the blog (Jekyll's default slugify)
+  if meta.tags then
+    local names = {}
+    for _, item in ipairs(list_of(meta.tags)) do
+      for word in stringify(item):gmatch('%S+') do names[#names + 1] = word end
+    end
+    local base = meta['tag-base'] and stringify(meta['tag-base']) or '/posts/tag/'
+    local tags = {}
+    for _, name in ipairs(names) do
+      local slug = name:lower():gsub('[^%w]+', '-'):gsub('^%-+', ''):gsub('%-+$', '')
+      tags[#tags + 1] = { name = name, url = base .. slug .. '/' }
+    end
+    if #tags > 0 then fm.tags = tags end
+  end
+  -- links: {name, url, icon} or bare URLs, shown as badges. As in the post
+  -- layout (_layouts/post.liquid), the icon and the name follow from the
+  -- address when not given: an arXiv number, a GitHub repository, or the host.
+  if meta.links then
+    local links = {}
+    for _, item in ipairs(list_of(meta.links)) do
+      local url, name, icon
+      if pandoc.utils.type(item) == 'table' and item.url then
+        url = stringify(item.url)
+        name = item.name and stringify(item.name) or nil
+        icon = item.icon and stringify(item.icon) or nil
+      else
+        url = stringify(item)
+      end
+      if url ~= '' then
+        local host = (url:match('^%a+://([^/]+)') or ''):gsub('^www%.', '')
+        local last = url:gsub('/+$', ''):match('([^/]+)$') or url
+        local arxiv, github = host:find('arxiv.org', 1, true), host == 'github.com'
+        icon = icon or (arxiv and 'ai ai-arxiv') or (github and 'fa-brands fa-github')
+          or (host:find('doi.org', 1, true) and 'ai ai-doi') or 'fa-solid fa-link'
+        name = name or (arxiv and (last:gsub('%.pdf$', ''))) or (github and last) or host
+        links[#links + 1] = { name = name, url = url, icon = icon }
+      end
+    end
+    if #links > 0 then fm.links = links end
+  end
   if meta.journal then fm.journal = { title = stringify(meta.journal) } end
   if meta.license then
     if type(meta.license) == 'table' and meta.license.name then

@@ -1,6 +1,8 @@
 // Copyright 2018 The Distill Template Authors
 // Modifications copyright 2026 Parallax: BibTeX "and others" becomes "et al.",
 // page ranges get an en dash.
+// Modifications copyright 2026 Nicholas Kern: no stray comma after a name
+// without initials (a group, such as "HERA Collaboration").
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -96,7 +98,8 @@ function author_string(ent, template, sep, finalSep) {
       .replace("${F}", firsts)
       .replace("${L}", last)
       .replace("${I}", initials)
-      .trim(); // in case one of first or last was empty
+      .trim() // in case one of first or last was empty
+      .replace(/,$/, ""); // "HERA Collaboration," when there are no initials
   });
   if (etAl) {
     return name_strings.join(sep) + sep + "et al.";
