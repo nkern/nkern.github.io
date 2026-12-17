@@ -1,0 +1,7 @@
+template.v2.js and figures.v1.js are built from explainers-src/_template:
+the Parallax article template (https://github.com/parallx-ai/article-template),
+a fork of the Distill template (https://github.com/distillpub/template),
+restyled for this site. Apache License 2.0 (LICENSE); changed files say so in
+their headers. figures.v1.js bundles d3 (ISC) and hyparquet (MIT), with their
+licences at the end of the file. katex/ is KaTeX, MIT (katex/LICENSE).
+The Parallax name and logos are not used.
