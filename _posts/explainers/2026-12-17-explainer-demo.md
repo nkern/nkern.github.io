@@ -1,4 +1,6 @@
 ---
+layout: explainer # rendered by Pandoc as an explainer page, not by the post layout
+published: false # a demo: shown by `jekyll serve --unpublished`, never on the live site
 title: "Reading a 21 cm power spectrum"
 description: "A sample explainer. It tries out every feature of the template on a toy model: citations, footnotes, margin notes, numbered equations, figures, tables and an interactive widget."
 date: 2026-12-17
@@ -8,16 +10,17 @@ authors:
     # affiliations:
     #   - name: Your institute
     #     url: https://example.org
-bibliography: ../../_bibliography/papers.bib
+bibliography: ../../_bibliography/papers.bib # relative to this file
 tags: [explainer]
 ---
+
 
 # Why a power spectrum? {#sec-intro}
 
 Before the first galaxies reionized it, the hydrogen between them glowed faintly at a rest wavelength of 21 cm. Radio arrays such as HERA aim to map that glow across cosmic time. The first step is to measure its statistics, above all its power spectrum [@{2022ApJ...925..221A}; @{2023ApJ...945..124H}].
 
 ::: aside
-This page is a **template demo**. The physics is a toy model, chosen to try out each feature of the format. The Markdown source is `explainers-src/explainer-demo/index.md`.
+This page is a **template demo**. The physics is a toy model, chosen to try out each feature of the format. Its Markdown source is `_posts/explainers/2026-12-17-explainer-demo.md`.
 :::
 
 The signal is a brightness temperature[^tb] $\delta T_b(\mathbf{x})$ of a few tens of millikelvin. Foregrounds from our own Galaxy are $10^4$ to $10^5$ times brighter. Two ideas make the measurement possible. The foregrounds are spectrally smooth, so they stay at small line-of-sight wavenumbers. And the power spectrum averages over many modes, so the noise in each $k$ bin drops as we add more of them.
@@ -94,7 +97,7 @@ Turning a measured $\Delta^2(k)$ into constraints on astrophysics needs a model 
 
 # How this page is written {.appendix #sec-howto}
 
-The page is written in Pandoc Markdown, with Quarto's syntax for cross-references. `bin/build-explainers` turns it into this page. The main pieces are:
+The page is a post written in Pandoc Markdown, with Quarto's syntax for cross-references. Its front matter says `layout: explainer`, so Jekyll renders it with Pandoc into this page. The main pieces are:
 
 - `[@key]` and `@key` cite from the BibTeX file (use `@{2017ApJ...848...23K}` for ADS keys). Only the cited entries reach the page.
 - `$$ … $$ {#eq-name}` numbers an equation, and `@eq-name` refers to it.

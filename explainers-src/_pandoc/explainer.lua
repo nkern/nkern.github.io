@@ -5,10 +5,10 @@ fork of Distill).
 
 Copyright 2026 Nicholas Kern. Licensed under the Apache License, Version 2.0.
 
-Run by bin/build-explainers, from the article's folder, with
-explainer.html as the page template. Needs Pandoc 3.0 or newer (for the
-Figure element). The Markdown conventions are Quarto's, so sources stay
-portable:
+Run by Jekyll (_plugins/explainer.rb) for posts with `layout: explainer`,
+from the post's folder of figures, with explainer.html as the page
+template. Needs Pandoc 3.0 or newer (for the Figure element). The Markdown
+conventions are Quarto's, so sources stay portable:
 
   [@a; @b]            <d-cite key="a,b">
   @a                  "Smith et al." + <d-cite key="a">, names from the .bib
@@ -29,7 +29,7 @@ portable:
 
 Problems (a citation key missing from the .bib, a reference to nothing, a
 widget without a fallback image) are reported on stderr as
-"[explainer] warning: ...". The build script counts them.
+"[explainer] warning: ...", which Jekyll prints.
 ]]
 
 local stringify = pandoc.utils.stringify
@@ -403,9 +403,15 @@ function Pandoc(doc)
 
   -- The bibliography, for narrative citations and to check keys.
   local bib = {}
+  -- A relative path is read from the article's folder (where the .md is),
+  -- then from the working folder.
+  local input = PANDOC_STATE.input_files[1]
+  local input_dir = input and input:match('^(.*)/[^/]*$')
   for _, path in ipairs(list_of(meta.bibliography)) do
     local file = stringify(path)
-    local text = read_file(file)
+    local text = nil
+    if input_dir and not file:match('^/') then text = read_file(input_dir .. '/' .. file) end
+    text = text or read_file(file)
     if text then
       for key, entry in pairs(parse_bib(text)) do bib[key] = entry end
     else

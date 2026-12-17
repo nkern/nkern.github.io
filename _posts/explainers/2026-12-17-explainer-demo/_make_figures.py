@@ -1,11 +1,11 @@
-"""Make the static figures of the sample explainer (run from this folder).
+"""Make the static figures of the sample explainer. Run it from this folder:
 
     python3 _make_figures.py
 
 Writes figures/power-spectrum.png, figures/lightcone.png and
 figures/sensitivity.png, the static fallback of the widget in
 widgets/sensitivity.js (drawn at the widget's starting values, with the same
-toy model). The leading "_" keeps this script out of the built page.
+toy model). The leading "_" keeps this script off the site.
 """
 
 import matplotlib

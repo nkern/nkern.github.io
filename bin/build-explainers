@@ -1,65 +1,46 @@
 #!/usr/bin/env python3
-"""Build the explainer articles: explainers-src/<slug>/index.md -> posts/<slug>/.
+"""Rebuild the page scripts that explainer posts load, into assets/explainers/.
 
-    bin/build-explainers                 build every article
-    bin/build-explainers <slug> ...      build these articles
-    bin/build-explainers --template      rebuild the page template's scripts
-                                         (explainers-src/_template) into assets/explainers/
-    bin/build-explainers --strict        fail on any warning (missing citation key,
-                                         reference to nothing, widget without fallback...)
+    bin/build-explainers
 
-Each article folder holds index.md, its .bib and the files the page uses
-(figures/, widgets/, data/...). Everything in it is copied next to the built
-index.html except index.md, .bib files, and names starting with "_" or ".",
-so keep figure-making scripts and drafts in names such as _make_figures.py.
+Explainer posts themselves need no build step: Jekyll renders every post
+with `layout: explainer` through Pandoc (_plugins/explainer.rb). This script
+is only for after a change to the page template in explainers-src/_template:
+it runs `npm ci` (the first time) and `npm run build` there, then copies
+template.v2.js, figures.v1.js and KaTeX to assets/explainers/, with the
+licence and a NOTICE. Commit assets/explainers/ afterwards.
 
-The built pages are plain HTML without front matter: Jekyll copies posts/<slug>/
-and assets/explainers/ as they are. Commit them with the sources.
-
-Needs Pandoc 3.0 or newer; --template also needs Node and npm. See
-explainers-src/README.md.
+Needs Node and npm. See explainers-src/README.md.
 """
 
-import argparse
-import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "explainers-src"
-PANDOC_DIR = SRC / "_pandoc"
-TEMPLATE_DIR = SRC / "_template"
-OUT = ROOT / "posts"
+TEMPLATE_DIR = ROOT / "explainers-src" / "_template"
 ASSETS = ROOT / "assets" / "explainers"
-ASSET_BASE = "/assets/explainers/"
-MARKER = ".explainer-build"  # in each built folder, so a rebuild only ever deletes its own output
+
+NOTICE = """\
+template.v2.js and figures.v1.js are built from explainers-src/_template:
+the Parallax article template (https://github.com/parallx-ai/article-template),
+a fork of the Distill template (https://github.com/distillpub/template),
+restyled for this site. Apache License 2.0 (LICENSE); changed files say so in
+their headers. figures.v1.js bundles d3 (ISC) and hyparquet (MIT), with their
+licences at the end of the file. katex/ is KaTeX, MIT (katex/LICENSE).
+The Parallax name and logos are not used.
+"""
 
 
-def site_url():
-    config = (ROOT / "_config.yml").read_text()
-    url = re.search(r"^url:\s*([^\s#]+)", config, re.M)
-    base = re.search(r"^baseurl:\s*([^\s#]*)", config, re.M)
-    return (url.group(1) if url else "").rstrip("/") + (base.group(1) if base else "").rstrip("/")
-
-
-def pandoc_version():
-    try:
-        out = subprocess.run(["pandoc", "--version"], capture_output=True, text=True, check=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        sys.exit("Pandoc not found: install Pandoc 3.0 or newer (https://pandoc.org/installing.html).")
-    version = tuple(int(x) for x in re.match(r"pandoc\S*\s+([\d.]+)", out).group(1).split(".")[:2])
-    if version < (3, 0):
-        sys.exit(f"Pandoc {'.'.join(map(str, version))} is too old: the filter needs 3.0 or newer.")
-    return version
-
-
-def build_template():
-    """npm ci (first time) and npm run build in _template, then copy dist/ to assets/explainers/."""
+def main():
+    if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
+        print(__doc__)
+        return
     if not (TEMPLATE_DIR / "node_modules").exists():
         subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=TEMPLATE_DIR, check=True)
     subprocess.run(["npm", "run", "build"], cwd=TEMPLATE_DIR, check=True)
+
     dist = TEMPLATE_DIR / "dist"
     if ASSETS.exists():
         shutil.rmtree(ASSETS)
@@ -70,126 +51,10 @@ def build_template():
     if (dist / "fonts").exists():
         shutil.copytree(dist / "fonts", ASSETS / "fonts")
     shutil.copy2(TEMPLATE_DIR / "LICENSE", ASSETS / "LICENSE")
-    (ASSETS / "NOTICE").write_text(
-        "template.v2.js and figures.v1.js are built from explainers-src/_template:\n"
-        "the Parallax article template (https://github.com/parallx-ai/article-template),\n"
-        "a fork of the Distill template (https://github.com/distillpub/template),\n"
-        "restyled for this site. Apache License 2.0 (LICENSE); changed files say so in\n"
-        "their headers. figures.v1.js bundles d3 (ISC) and hyparquet (MIT), with their\n"
-        "licences at the end of the file. katex/ is KaTeX, MIT (katex/LICENSE).\n"
-        "The Parallax name and logos are not used.\n"
-    )
+    (ASSETS / "NOTICE").write_text(NOTICE)
+
     size = sum(f.stat().st_size for f in ASSETS.rglob("*") if f.is_file())
-    print(f"template -> {ASSETS.relative_to(ROOT)}/ ({size / 1e6:.1f} MB)")
-
-
-def front_matter(text):
-    """The few YAML fields the stub post needs, read without a YAML library."""
-    match = re.match(r"^---\s*\n(.*?)\n(---|\.\.\.)\s*\n", text, re.S)
-    if not match:
-        return {}
-    fields = {}
-    for line in match.group(1).splitlines():
-        m = re.match(r"^(title|description|date|tags):\s*(.*)$", line)
-        if m:
-            fields[m.group(1)] = m.group(2).strip()
-    return fields
-
-
-def write_stub(slug, fields):
-    """A post in _posts/ that lists the article in the blog, its tags and archive, and redirects to it."""
-    date = fields.get("date", "").strip("'\"")
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
-        print(f"  {slug}: no date: YYYY-MM-DD in the front matter, so no stub post was written")
-        return
-    existing = list((ROOT / "_posts").glob(f"*-{slug}.md"))
-    if existing:
-        return
-    stub = ROOT / "_posts" / f"{date}-{slug}.md"
-    tags = fields.get("tags") or "[explainer]"
-    lines = ["---", "layout: post", f"title: {fields.get('title', slug)}", f"date: {date}"]
-    if fields.get("description"):
-        lines.append(f"description: {fields['description']}")
-    lines += [f"tags: {tags}", f"redirect: /posts/{slug}/", "---", ""]
-    stub.write_text("\n".join(lines))
-    print(f"  wrote the stub post {stub.relative_to(ROOT)} (it lists the article in the blog)")
-
-
-def build_article(folder, url, stub=True):
-    slug = folder.name
-    source = folder / "index.md"
-    out = OUT / slug
-    if out.exists() and not (out / MARKER).exists():
-        sys.exit(f"{out.relative_to(ROOT)} exists and was not made by this script: rename the article or move that folder.")
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
-    (out / MARKER).write_text("Built by bin/build-explainers from explainers-src/" + slug + "/. Do not edit.\n")
-
-    cmd = [
-        "pandoc", "index.md",
-        "--from", "markdown",
-        "--to", "html5",
-        "--wrap", "none",
-        "--lua-filter", str(PANDOC_DIR / "explainer.lua"),
-        "--template", str(PANDOC_DIR / "explainer.html"),
-        "--metadata", f"slug={slug}",
-        "--metadata", f"url={url}/posts/{slug}/",
-        "--variable", f"asset-base={ASSET_BASE}",
-        "--output", str(out / "index.html"),
-    ]
-    result = subprocess.run(cmd, cwd=folder, capture_output=True, text=True)
-    warnings = [line for line in result.stderr.splitlines() if line.strip()]
-    for line in warnings:
-        print(f"  {slug}: {line}")
-    if result.returncode != 0:
-        sys.exit(f"{slug}: pandoc failed")
-
-    for item in folder.iterdir():
-        name = item.name
-        if name == "index.md" or name.startswith(("_", ".")) or item.suffix == ".bib":
-            continue
-        if item.is_dir():
-            shutil.copytree(item, out / name, ignore=shutil.ignore_patterns("_*", ".*"))
-        else:
-            shutil.copy2(item, out / name)
-
-    size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
-    print(f"{slug} -> {out.relative_to(ROOT)}/index.html ({size / 1e6:.2f} MB)")
-    if stub:
-        write_stub(slug, front_matter(source.read_text()))
-    return len([w for w in warnings if "warning" in w])
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("slugs", nargs="*", help="articles to build (default: all)")
-    parser.add_argument("--template", action="store_true", help="rebuild the template's scripts into assets/explainers/")
-    parser.add_argument("--strict", action="store_true", help="exit with an error if there are warnings")
-    parser.add_argument("--no-stub", action="store_true", help="do not write stub posts for new articles")
-    args = parser.parse_args()
-
-    if args.template:
-        build_template()
-        if not args.slugs:
-            return
-    if not (ASSETS / "template.v2.js").exists():
-        print("note: assets/explainers/ is missing; run bin/build-explainers --template", file=sys.stderr)
-
-    pandoc_version()
-    url = site_url()
-    if args.slugs:
-        folders = [SRC / s for s in args.slugs]
-        for f in folders:
-            if not (f / "index.md").exists():
-                sys.exit(f"no article at {f.relative_to(ROOT)}/index.md")
-    else:
-        folders = sorted(f for f in SRC.iterdir() if f.is_dir() and not f.name.startswith(("_", ".")) and (f / "index.md").exists())
-    warnings = sum(build_article(f, url, stub=not args.no_stub) for f in folders)
-    if warnings:
-        print(f"{warnings} warning{'s' if warnings != 1 else ''}")
-        if args.strict:
-            sys.exit(1)
+    print(f"page scripts -> {ASSETS.relative_to(ROOT)}/ ({size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

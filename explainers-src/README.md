@@ -1,67 +1,64 @@
-# Explainer articles
+# Explainer posts
 
-Long, figure-heavy articles written in Markdown and published as Distill-style pages at `/posts/<slug>/`. Each has numbered sections and equations, margin notes, hover citations, footnotes and interactive figures. They sit outside Jekyll's layouts: Pandoc builds each one into a static page, and Jekyll copies it as it is.
+Long, figure-heavy posts written in Markdown and published as Distill-style pages. Each has numbered sections and equations, margin notes, hover citations, footnotes and interactive figures.
+
+An explainer is an ordinary post with `layout: explainer` in its front matter. When Jekyll builds the site, `_plugins/explainer.rb` renders it with Pandoc instead of kramdown and the post layout. This happens on every `jekyll build` and `jekyll serve`, locally and on GitHub, so there is no separate build step. The blog list, tags and archives show it like any other post.
 
 ```
+_posts/explainers/
+  2026-12-17-my-slug.md    the post, in Pandoc Markdown → /posts/my-slug/
+  2026-12-17-my-slug/      its files, copied next to the page
+    figures/               static images, and the fallback image of every widget
+    widgets/               interactive figures, one script each
+    _make_figures.py       names starting with "_" stay off the site
+
 explainers-src/
-  <slug>/              one folder per article
-    index.md           the article
-    figures/           static images (and the fallback image of every widget)
-    widgets/           interactive figures, one script each
-    _make_figures.py   anything starting with "_" stays out of the built page
-  _pandoc/             the Lua filter and page template that build an article
-  _template/           the page scripts (see _template/README.md)
-
-posts/<slug>/          built article: index.html plus copies of figures/, widgets/...
-assets/explainers/     built page scripts, shared by every article
-_posts/<date>-<slug>.md  stub post that lists the article in the blog
+  _pandoc/                 the Lua filter and page template that Pandoc uses
+  _template/               the page scripts (see _template/README.md)
+assets/explainers/         the built page scripts, shared by every explainer
 ```
 
-`explainers-src/` is excluded from Jekyll. Commit the built `posts/<slug>/` and `assets/explainers/` along with the sources: the site's deploy does not run Pandoc.
+Keep explainer posts in `_posts/explainers/`. Jekyll reads posts in subfolders as usual, and Prettier skips this folder: it would break Pandoc syntax such as `$$ … $$ {#eq-name}`.
 
-## Writing and building an article
+## Writing an explainer
 
-1. Copy `explainer-demo/` to a new folder. The folder name is the URL slug, so use lowercase words and hyphens. A slug must not be a year, `tag` or `category`, since those URLs belong to the blog archives.
-2. Write `index.md`. Then build it:
+1. Copy the sample, `_posts/explainers/2026-12-17-explainer-demo.md` and its folder `2026-12-17-explainer-demo/`, to a new date and slug. Name the folder exactly like the post, or after its slug alone (`my-slug/`). The slug becomes the URL, `/posts/my-slug/`. It must not be a year, `tag` or `category`, since those URLs belong to the blog archives.
+2. Delete `published: false` from the front matter (the sample has it so that it never goes live).
+3. Run `bundle exec jekyll serve` and open `http://localhost:4000/posts/my-slug/`. Each time you save, Jekyll rebuilds the page within a few seconds. Pandoc's warnings appear in the server's output, marked `Explainer:`. They report a citation key missing from the .bib, a reference to an id that does not exist, and a figure, widget or fallback image whose file is missing.
 
-   ```bash
-   bin/build-explainers my-slug
-   ```
+As with other posts, a post you haven't committed is not on the live site. To keep one in git without publishing it, set `published: false`, and preview it with `bundle exec jekyll serve --unpublished`.
 
-   With no slug, it builds every article. `--strict` turns warnings into a failed build. Warnings cover a citation key missing from the .bib, a reference to an id that does not exist, and a widget or figure whose file is missing.
-
-3. The first build also writes the stub post `_posts/<date>-<slug>.md`, which puts the article in the blog list, its archives and its tags. It sends readers straight to `/posts/<slug>/`. The script never overwrites a stub that exists.
-4. Preview with `bundle exec jekyll serve` at `http://localhost:4000/posts/my-slug/`. After you rebuild, Jekyll picks up the change.
-
-It needs Pandoc 3.0 or newer. Rebuilding the page scripts (`bin/build-explainers --template`) also needs Node and npm.
+This needs Pandoc 3.0 or newer (`brew install pandoc`). Without Pandoc, a local build shows a placeholder for each explainer. A production build fails instead, so GitHub never publishes a placeholder. The site's GitHub workflows install Pandoc 3.4.
 
 ## Front matter
 
 ```yaml
 ---
+layout: explainer
 title: "Reading a 21 cm power spectrum"
-description: "One or two sentences, shown under the title and in link previews."
-date: 2026-12-17 # published date; also the stub post's date
+description: "One or two sentences, shown under the title, on the blog list and in link previews."
+date: 2026-12-17
 authors:
   - name: Nicholas Kern
     url: https://nkern.github.io
     affiliations:
       - name: An institute
         url: https://example.org
-bibliography: ../../_bibliography/papers.bib # or refs.bib in the article folder
-tags: [explainer] # for the stub post
+bibliography: ../../_bibliography/papers.bib # relative to the post
+tags: [explainer]
 toc: true # the table of contents (default true)
 image: https://nkern.github.io/posts/my-slug/figures/card.png # optional link-preview image
 macros: # optional KaTeX macros
   \R: "\\mathbb{R}"
+permalink: /posts/my-slug/ # optional; this is the default
 ---
 ```
 
-Keep `title` and `description` on one line each: the stub post copies them as they are.
+As for any post, the date comes from the file name unless `date:` sets it.
 
 ## Markdown
 
-The syntax is Pandoc's Markdown, with Quarto's syntax for cross-references, so an article can also be rendered with Quarto.
+The syntax is Pandoc's Markdown, with Quarto's syntax for cross-references, so a post can also be rendered with Quarto.
 
 | Write | You get |
 | --- | --- |
@@ -88,6 +85,8 @@ The syntax is Pandoc's Markdown, with Quarto's syntax for cross-references, so a
 
 A margin note goes beside the element just before it. Put it after the paragraph it belongs to, not after a wide figure: a figure that reaches into the margin leaves the note on a row of its own, with a gap in the text.
 
+Paths to figures and widgets are relative to the post's folder: write `figures/x.png`, not `2026-12-17-my-slug/figures/x.png`.
+
 **Citations.** Only the cited entries go into the page. In the reference list, author lists longer than 10 are cut to the first three and "et al.", and AAS journal macros (`\apj`, `\mnras`...) are spelled out.
 
 ### Layouts
@@ -112,7 +111,7 @@ The caption, with $maths$ and [@citations] as usual.
 :::
 ```
 
-- **Every widget needs a `fallback` image.** It is a static picture of the widget, shown when JavaScript is off. The build warns if the image is missing. Make it from the same model as the widget, at the widget's starting values (`_make_figures.py` in the sample does this).
+- **Every widget needs a `fallback` image.** It is a static picture of the widget, shown when JavaScript is off, and the build warns if it is missing. Make it from the same model as the widget, at the widget's starting values (the sample's `_make_figures.py` does this).
 - `height` keeps space for the widget before it draws, so the page does not jump.
 - `fig-alt="..."` sets the fallback image's alt text; the default is the caption.
 
@@ -135,15 +134,20 @@ A widget is a plain script that loads after its figure. `figures.v1.js` (`plx`, 
 })();
 ```
 
-The page offers two helper classes: `widget-controls` for a row of controls and `widget-readout` for a line of text under them. For colours that follow the theme, read the page's CSS variables. The site accent is `--plx-gold`; chart greys are `--plx-chart-muted`, `--plx-chart-grid` and `--plx-chart-ink`. `src/figures/index.js` in `_template/` lists the toolkit's functions, and each one is documented where it is defined. `explainer-demo/widgets/sensitivity.js` is a complete example.
+The page offers two helper classes: `widget-controls` for a row of controls and `widget-readout` for a line of text under them. For colours that follow the theme, read the page's CSS variables. The site accent is `--plx-gold`; chart greys are `--plx-chart-muted`, `--plx-chart-grid` and `--plx-chart-ink`. `src/figures/index.js` in `_template/` lists the toolkit's functions, and each one is documented where it is defined. The sample's `widgets/sensitivity.js` is a complete example.
 
-Data files such as JSON, CSV or `.npy` can go in the article folder (for example `data/`) and be loaded with `plx.load('data/x.json')`.
+Data files such as JSON, CSV or `.npy` can go in the post's folder (for example `data/`) and be loaded with `plx.load('data/x.json')`. Don't start a file name in the folder with a date (`2026-01-01-...`): Jekyll would take it for a post.
+
+## The page template
+
+Changes to the look of the pages (header, colours, fonts) go in `explainers-src/_template`. Then run `bin/build-explainers` to rebuild the page scripts into `assets/explainers/`, and commit them. That needs Node and npm. See `_template/README.md`.
+
+Changes to how Markdown is turned into the page go in `explainers-src/_pandoc/explainer.lua` (the filter) and `explainer.html` (the page around the article). They take effect on the next Jekyll build.
 
 ## Size
 
-GitHub Pages sites can be at most 1 GB. The page scripts take about 1.4 MB, once for all articles. Each article adds its images: keep PNGs to about 200 dpi, and use JPEG or WebP for photographs and large maps. The build prints each article's size.
+GitHub Pages sites can be at most 1 GB. The page scripts take about 1.4 MB, once for all explainers. Each explainer adds its images: keep PNGs to about 200 dpi, and use JPEG or WebP for photographs and large maps.
 
 ## Not done yet
 
 - A PDF version through LaTeX. The upstream template has a LaTeX route; its class file is CC BY 4.0, and its licence needs checking before use.
-- Building the articles in CI, which would mean adding Pandoc to the deploy workflow.

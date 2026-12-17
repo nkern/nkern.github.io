@@ -45,6 +45,9 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade jupyter
+          # Pandoc renders explainer posts (_plugins/explainer.rb); pinned to the version they are tested with
+          wget -qO /tmp/pandoc.deb https://github.com/jgm/pandoc/releases/download/3.4/pandoc-3.4-1-amd64.deb
+          sudo dpkg -i /tmp/pandoc.deb
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Purge unused CSS 🧹

@@ -1,6 +1,6 @@
 # Explainer page template
 
-The scripts behind the explainer articles (`/posts/<slug>/`): `template.v2.js`, which turns the article markup into the page, and `figures.v1.js`, the toolkit for interactive figures (`plx`, with d3).
+The scripts behind the explainer posts (`/posts/<slug>/`): `template.v2.js`, which turns the article markup into the page, and `figures.v1.js`, the toolkit for interactive figures (`plx`, with d3).
 
 This is a copy of the [Parallax article template](https://github.com/parallx-ai/article-template) (commit in `UPSTREAM`), which is itself a fork of the [Distill template](https://github.com/distillpub/template). Both are under the Apache License 2.0 (`LICENSE`, `AUTHORS`). Files changed here say so in their headers.
 
@@ -15,13 +15,13 @@ This is a copy of the [Parallax article template](https://github.com/parallx-ai/
 ## Building
 
 ```bash
-bin/build-explainers --template
+bin/build-explainers
 ```
 
 That runs `npm ci` (the first time) and `npm run build` here, then copies `dist/template.v2.js`, `dist/figures.v1.js` and `dist/katex/` to `assets/explainers/`, with the licence and a NOTICE. `dist/` and `node_modules/` are not committed. `assets/explainers/` is.
 
-While working on the template, `npm run dev` rebuilds `dist/` on every change. Run `bin/build-explainers --template` when you are done.
+While working on the template, `npm run dev` rebuilds `dist/` on every change. Run `bin/build-explainers` when you are done.
 
 ## Updating from upstream
 
-Clone the upstream repository, diff it against the commit in `UPSTREAM`, and apply the changes that touch the files kept here. Then rebuild, and check the sample article (`explainers-src/explainer-demo/`) in light and dark mode at desktop and phone widths.
+Clone the upstream repository, diff it against the commit in `UPSTREAM`, and apply the changes that touch the files kept here. Then rebuild, and check the sample post (`_posts/explainers/2026-12-17-explainer-demo.md`, served with `bundle exec jekyll serve --unpublished`) in light and dark mode at desktop and phone widths.
