@@ -15,7 +15,11 @@
 
 ### Selected Publications
 
-Lead author (9), \*student-advised (5). See my <a href="https://ui.adsabs.harvard.edu/search/p_=0&q=author%3A%22Kern%2C%20Nicholas%20S%22%20year%3A2010-2030&sort=date%20desc%2C%20bibcode%20desc" target="_blank">ADS library</a> for a full list of publications.
+Lead author (10), \*student-advised (6). See my <a href="https://ui.adsabs.harvard.edu/search/p_=0&q=author%3A%22Kern%2C%20Nicholas%20S%22%20year%3A2010-2030&sort=date%20desc%2C%20bibcode%20desc" target="_blank">ADS library</a> or <a href="https://scholar.google.com/citations?user=TH_5BR0AAAAJ&hl=en" target="_blank">Google Scholar</a> for a full list of publications.
+
+**Kern, N.**, Bansal, P., Huterer, D. 2026, "A flash before dawn: 21 cm signatures of transient reionization from supermassive Pop III stars." <a href="https://arxiv.org/abs/2611.16006" target="_blank">arXiv:2611.16006</a>, submitted to PRD
+
+\*Bansal, P., **Kern, N.**, Huterer, D. 2026, "Transient early reionization allows for a high optical depth while remaining consistent with kSZ measurements." <a href="https://arxiv.org/abs/2611.16005v1" target="_blank">arXiv:2611.16005</a>, submitted
 
 \*Kim, H., Hewitt, J., **Kern, N.** et al. 2025, "Exploring One-point Statistics in HERA Phase I Data: Effects of Foregrounds and Systematics on Measuring One-Point Statistics." <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae032e" target="_blank">ApJ 993 189K</a>, <a href="https://arxiv.org/abs/2511.02190" target="_blank">arXiv:2511.02190</a>
 
