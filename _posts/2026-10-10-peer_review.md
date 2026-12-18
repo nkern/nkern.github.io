@@ -2,6 +2,7 @@
 layout: post
 title: How AI will make scientific peer review better (if we are careful)
 date: 2026-10-10
+updated: 2026-12-17
 tags: ai academia
 author: Nicholas Kern
 mathjax: true
@@ -14,7 +15,7 @@ mermaid:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
 
 #### TL;DR
-*I think carefully curated models, harnesses, and agentic frameworks could make certain aspects of scientific peer review much more fair, consistent, and high quality (on average), and scalable for the future. I strongly believe that a human, domain-expert scientist must still be central to peer review (and, alongside the journal and its editors, remain accountable for the pulished work). However, AI agents will make many of the painful, cumbersome parts of peer review more easy and scalable. Careful consideration must go into auditing these frameworks, particularly early on, for entrenched bias, quality, and fairness. I think journals should be responsible for developing their own peer review agentic frameworks, but the scientific community should also advance these tools openly themselves for transparency and auditability.*
+*I think carefully curated models, harnesses, and agentic frameworks could make certain aspects of scientific peer review much more fair, consistent, and high quality (on average), and scalable for the future. I strongly believe that a human, domain-expert scientist must still be central to peer review (and, alongside the journal and its editors, remain accountable for the pulished work). In many domains, peer review as a whole is somewhat subjective. However, AI agents will make many of the painful, cumbersome parts of peer review more easy, accurate, and scalable. Careful consideration must go into auditing these frameworks, particularly early on, for entrenched bias, quality, and fairness. I think journals should be responsible for developing their own peer review agentic frameworks, but the scientific community should also advance these tools openly themselves for transparency and auditability.*
 
 
 ## a breaking point
@@ -37,9 +38,9 @@ In a nutshell: if AI is going to do the science, we should let AI review the sci
 Instead, in this piece, I contend that we should build strong AI agents that are specialized within sub-fields, and can engage directly with authors in the peer review process as a normal human peer reviewer would. However, this back and forth will be much quicker (yay!), and there will be a greater burden on the authors to respond promptly. These AI peer review agents will have some notion of what is an acceptable amount of rigor, what to push on, and what to leave for the authors' discretion. Ultimately, after "sufficient" back and forth with the authors, the AI agent will write a detailed report for a human scientist who will review it. This human reviewer can engage with the AI agent to help them learn about the paper and the author's responses. Then the human reviewer may choose to initiate a back and forth with the authors, if need be. 
 
 This all will repeat until the human reviewer deems the manuscript either has or has not met the criterion for publication, and a decision will be made (by the human reviewer, and of course, the journal editor).
-I think it is critically important (at least for now) that a human scientist is still in the loop, and is ultimately accountable (along with the journal and the editor) for the publication of the submited work.
+I think it is critically important (at least for now) that a human scientist is still in the loop, and is ultimately accountable (along with the journal and the editor) for the publication of the submited work. Let's remember that peer review (particularly in applied domains like physics) is a fairly subjective and at times ambiguous process. Sure, there are elements that are clear and can be verified (e.g. is that mathematical proof correct), but the task of understanding whether the manuscript as a whole is a novel, worthy, and important contribution to the scientific record is not.
 
-Of course this immediately raises a number of concerns: what if they are biased? what if they just reject new ideas? what if they are super rigorous on one manuscript and then sandbag and return a weak response to another manuscript? **Yes--these are all concerns**, but let's remind ourselves of how (at times) bad human peer review can be. I think it's fairly obvious that a well-tuned (and continually audited) AI agent could dramatically raise the floor of peer review quality.
+Of course this immediately raises a number of concerns: what if these AI agents are biased? what if they just reject new ideas? what if they are super rigorous on one manuscript and then sandbag and return a weak response to another manuscript? **Yes--these are all concerns**, but let's remind ourselves of how (at times) bad human peer review can be. I think it's fairly obvious that a well-tuned (and continually audited) AI agent could dramatically raise the floor of peer review quality.
 Again, these agents will have to be routinely monitored for fairness and holistic review: we don't want an AI to dismiss a novel, out-of-the-box idea that is seemingly unorthodox but possibly revolutionary (this already happens all the time in human-driven peer review, unfortunately). I think that an AI-initialized peer review thus stands to make it a more fair, consistent, and high quality endeavor.
 
 
