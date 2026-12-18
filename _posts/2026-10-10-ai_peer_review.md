@@ -54,7 +54,7 @@ In my view, this is the critical point: we don't need super strong models for th
 
 ## closing thoughts
 
-2026 has been a crazy year, and scientists are truly feeling the heat of AI automation, myself included. I'm excited, in awe, and also uncertain about what this means for science going forward. But I'm hopeful that it will actually catalyze change that makes our institutions better in the long run, with academic peer review being one of the really big areas that wasn't really working all that well before, and hopefully will be made considerably better at the end of the tunnel.
+2026 has been a crazy year, and scientists are feeling the heat of AI automation, myself included. I'm excited, in awe, and also uncertain about what this means for science going forward. But I'm hopeful that it will actually catalyze change that makes *some* of our institutions better in the long run, with academic peer review being one of the really big areas that wasn't really working all that well before, and hopefully will be made considerably better at the other side of the tunnel.
 
 PS: I think in the early / middle of 2026, many would have thought the idea of AI-driven peer review to be laughable. I think now, in the later months of 2026, this is actually something that many scientists who actively use AI agents in their work would agree would be a net positive for academic publishing (if done correctly). So I don't think this post is too much of a hot take, at least at this point in time.
 
