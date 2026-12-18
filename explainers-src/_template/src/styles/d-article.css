@@ -2,7 +2,8 @@
  * Copyright 2018 The Distill Template Authors
  * Modifications copyright 2026 Parallax: long-form typography adapted from
  * the prose styles of www.parallx.ai; section numbers and cross-references.
- * Modifications copyright 2026 Nicholas Kern: the margin (asides, footnotes, contents) from 1280px, for a wider text column.
+ * Modifications copyright 2026 Nicholas Kern: the margin (asides, footnotes, contents) from 1280px, for a wider text column;
+ * a thin rule across the column under section headings, as on the site's posts.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -93,16 +94,16 @@ d-article h2 {
   font-size: 26px;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  margin: 1.25rem 0 1.1rem;
+  margin: 1.25rem 0 0.6rem;
 }
 
-/* The website's section divider: a short dotted gold rule. */
+/* A thin rule across the column under each section heading, as on the
+   site's posts (their "---" under each "##"). Upstream: a short dotted rule. */
 d-article h2::after {
   content: "";
   display: block;
-  width: 56px;
-  margin-top: 0.85rem;
-  border-top: 1px dotted var(--plx-gold-dotted);
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--plx-rule);
 }
 
 @media(min-width: 1024px) {

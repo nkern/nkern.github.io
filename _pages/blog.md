@@ -27,7 +27,7 @@ pagination:
     <h1>{{ site.blog_name }}</h1>
     <h2>{{ site.blog_description }}</h2>
     <p class="text-left" style="margin-top: 2rem; margin-bottom: -1rem;">
-      These posts may feature code, images, or visualizations that are AI-assisted, but the writing will always be mine.
+        Posts may feature code, images, or visualizations that are AI-assisted, but the writing will always be mine.
     </p>
   </div>
   {% endif %}

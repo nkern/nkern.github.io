@@ -15,6 +15,7 @@ tags: [explainer]
 links: # badges in the byline: bare URLs, or {name, url, icon}
   - https://arxiv.org/abs/1705.04688
   - https://github.com/BayesLIM/emupy
+backdrop: widgets/backdrop.js # drawn behind the title
 ---
 
 

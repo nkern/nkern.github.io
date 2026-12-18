@@ -53,6 +53,7 @@ links: # optional badges in the byline, two to a line
     url: https://example.org/talk.pdf
     icon: fa-solid fa-person-chalkboard
 toc: true # the table of contents (default true)
+backdrop: widgets/backdrop.js # optional: a script that draws behind the title
 image: https://nkern.github.io/posts/my-slug/figures/card.png # optional link-preview image
 macros: # optional KaTeX macros
   \R: "\\mathbb{R}"
@@ -143,6 +144,20 @@ A widget is a plain script that loads after its figure. `figures.v1.js` (`plx`, 
 The page offers two helper classes: `widget-controls` for a row of controls and `widget-readout` for a line of text under them. For colours that follow the theme, read the page's CSS variables. The site accent is `--plx-gold`; chart greys are `--plx-chart-muted`, `--plx-chart-grid` and `--plx-chart-ink`. `src/figures/index.js` in `_template/` lists the toolkit's functions, and each one is documented where it is defined. The sample's `widgets/sensitivity.js` is a complete example.
 
 Data files such as JSON, CSV or `.npy` can go in the post's folder (for example `data/`) and be loaded with `plx.load('data/x.json')`. Don't start a file name in the folder with a date (`2026-01-01-...`): Jekyll would take it for a post.
+
+## A backdrop behind the title
+
+`backdrop: widgets/name.js` in the front matter puts a drawing behind the title, the standfirst and the "← posts" link. It can move and respond to the reader. Leave it out for a plain header.
+
+The page gives the header a layer (`#title-backdrop`) that fills it, behind the text, and fades out towards the byline. A soft halo in the page colour keeps the title readable over it. The page then loads the script, deferred, with the layer in `document.currentScript.dataset.mount`. Nothing else is set up: the script adds its own `<canvas>` or SVG.
+
+- **Size.** The layer is as big as the header, which grows with the title and standfirst. Watch it with a `ResizeObserver` and redraw at the new size.
+- **Pointer.** Events over empty parts of the header reach the layer. Over the text they go to the text, and then bubble up to `<d-title>`. So to follow the pointer across the whole header, listen on `mount.closest('d-title')`.
+- **Colours.** Read the theme's colours from the page's CSS variables, such as `--plx-gold` (the accent), `--plx-ink-2` (muted text) and `--plx-page` (the background). The page fires a `themechange` event on `document` when the reader switches between light and dark.
+- **Motion.** Keep it quiet: low contrast and slow change, so it doesn't compete with the title. If the reader's system asks for reduced motion (`prefers-reduced-motion: reduce`), draw a single still frame and redraw only in response to the reader. Stop animating while the header is off screen (an `IntersectionObserver` on the layer).
+- **No JavaScript.** Without JavaScript the header is plain, so a backdrop needs no fallback image.
+
+The sample's `widgets/backdrop.js` is a complete example. It draws a toy 21 cm field as dots, and ionized bubbles grow around its peaks. The pointer ionizes the gas around it, and a click leaves a bubble behind.
 
 ## The page template
 

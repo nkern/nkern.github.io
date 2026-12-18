@@ -36,7 +36,31 @@ $endif$
     d-title .back-to-posts { grid-column: text; justify-self: start; margin: -1.25rem 0 1.75rem; font-size: 14px; color: var(--plx-ink-2); text-decoration: none; }
     d-title .back-to-posts:hover { color: var(--plx-link-text); }
     @media (min-width: 768px) { d-title .back-to-posts { margin-top: -3rem; margin-bottom: 2.5rem; } }
+    /* "Other recent posts" at the start of the end matter: "posts" in blue, as on the site's posts */
+    d-appendix .recent-posts-title a { color: var(--plx-ink); border-bottom: 0; }
+    d-appendix .recent-posts-title a:hover { color: var(--plx-link-text); border-bottom: 0; }
+    d-appendix .recent-posts-accent { color: var(--plx-link-text); }
+    d-appendix ul.recent-posts { margin-bottom: 0; padding-left: 1.2em; }
+    d-appendix ul.recent-posts li { margin-bottom: 0.3em; }
+    d-appendix ul.recent-posts li::marker { color: var(--plx-link-text); }
+    /* The backdrop (front matter `backdrop: widgets/x.js`): a script's drawing behind the title. It
+       fills the header and fades out above the byline; a soft halo in the page colour keeps the text
+       readable over it. Pointer events over the text go to d-title, so a backdrop listens there. */
+    d-title.has-backdrop { position: relative; isolation: isolate; }
+    d-title .title-backdrop {
+      position: absolute; inset: 0; z-index: -1; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+      mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    }
+    d-title .title-backdrop > canvas { display: block; width: 100%; height: 100%; }
+    d-title.has-backdrop h1, d-title.has-backdrop p {
+      text-shadow: 0 0 0.25em var(--plx-page), 0 0 0.6em var(--plx-page), 0 0 1.2em var(--plx-page);
+    }
   </style>
+$if(analytics)$
+  <!-- Analytics, as on the rest of the site (_config.yml `analytics:`) -->
+  $analytics$
+$endif$
 $for(css)$
   <link rel="stylesheet" href="$css$">
 $endfor$
@@ -52,13 +76,19 @@ $endfor$
     <script type="text/json">$frontmatter-json$</script>
   </d-front-matter>
 
-  <d-title>
+  <d-title$if(backdrop-src)$ class="has-backdrop"$endif$>
+$if(backdrop-src)$
+    <div class="title-backdrop" id="title-backdrop" aria-hidden="true"></div>
+$endif$
     <a class="back-to-posts" href="$posts-url$">← posts</a>
     <h1>$title$</h1>
 $if(description)$
     <p>$description$</p>
 $endif$
   </d-title>
+$if(backdrop-src)$
+  <script defer src="$backdrop-src$" data-mount="#title-backdrop"></script>
+$endif$
 
   <d-byline></d-byline>
 
@@ -70,9 +100,16 @@ $body$
   </d-article>
 
   <d-appendix>
+    <!-- In this order: other recent posts, acknowledgements, footnotes, citation, references. -->
+$if(recent-posts)$
+$recent-posts$
+$endif$
 $if(end-matter)$
 $end-matter$
 $endif$
+    <d-footnote-list></d-footnote-list>
+    <distill-appendix></distill-appendix>
+    <d-citation-list></d-citation-list>
 $if(bibtex)$
     <d-bibliography><script type="text/bibtex">
 $bibtex$

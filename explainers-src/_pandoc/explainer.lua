@@ -24,6 +24,7 @@ conventions are Quarto's, so sources stay portable:
   ::: {.l-page}       a div with that layout class (l-body-outset, l-page, l-screen...)
   ::: acknowledgements    moved to the end matter, under "Acknowledgements"
   ## Heading {#sec-x}     numbered section; @sec-x -> "Section n"
+  backdrop: widgets/x.js  (front matter) a script that draws behind the title
   ## Heading {.unnumbered}  / {.appendix}
   ```python               <d-code block language="python">
 
@@ -763,6 +764,13 @@ function Pandoc(doc)
   end
   if #end_matter > 0 then
     meta['end-matter'] = pandoc.RawBlock('html', table.concat(end_matter, '\n'))
+  end
+  -- backdrop: a script that draws behind the title, loaded like a widget
+  -- with data-mount naming the layer to draw in
+  if meta.backdrop then
+    local src = stringify(meta.backdrop)
+    if not exists(src) then warn('backdrop: no file ' .. src) end
+    meta['backdrop-src'] = pandoc.RawInline('html', escape_html(src))
   end
   if meta.toc == nil then meta.toc = true end
   if not meta.pagetitle and meta.title then meta.pagetitle = stringify(meta.title) end

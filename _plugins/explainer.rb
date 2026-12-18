@@ -83,6 +83,38 @@ module Explainer
     excluded << path unless excluded.include?(path)
   end
 
+  # "Other recent posts" for the end of the page: the five latest other posts,
+  # as on the post layout (_layouts/post.liquid).
+  def recent_posts_html(site, doc)
+    baseurl = site.config["baseurl"].to_s.chomp("/")
+    posts = site.posts.docs.reverse.reject { |post| post.url == doc.url }.first(5)
+    return "" if posts.empty?
+
+    items = posts.map do |post|
+      redirect = post.data["redirect"].to_s
+      href = if redirect.empty? then baseurl + post.url
+             elsif redirect.include?("://") then redirect
+             else baseurl + redirect
+             end
+      "<li><a href=\"#{CGI.escapeHTML(href)}\">#{CGI.escapeHTML(post.data["title"].to_s)}</a></li>"
+    end
+    "<h3 id=\"other-recent-posts\" class=\"recent-posts-title\"><a href=\"#{baseurl}/posts/\">" \
+      "Other recent <span class=\"recent-posts-accent\">posts</span></a></h3>\n" \
+      "<ul class=\"recent-posts\">#{items.join}</ul>"
+  end
+
+  # The analytics scripts the rest of the site puts in its <head> (the
+  # al_analytics plugin, configured under `analytics:` in _config.yml), so
+  # explainers are counted too. Empty when no service is set up.
+  def analytics_html(site)
+    return "" unless Liquid::Template.tags["al_analytics_scripts"]
+
+    Liquid::Template.parse("{% al_analytics_scripts %}").render!({}, :registers => { :site => site }).strip
+  rescue StandardError => e
+    Jekyll.logger.warn("Explainer:", "analytics scripts left out: #{e.message}")
+    ""
+  end
+
   def render(site, doc)
     pandoc_dir = File.join(site.source, "explainers-src", "_pandoc")
     baseurl = site.config["baseurl"].to_s.chomp("/")
@@ -100,7 +132,10 @@ module Explainer
       "--variable", "asset-base=#{baseurl}/assets/explainers/",
       "--variable", "posts-url=#{baseurl}/posts/",
       "--metadata", "tag-base=#{baseurl}/posts/tag/",
+      "--variable", "recent-posts=#{recent_posts_html(site, doc)}",
     ]
+    analytics = analytics_html(site)
+    command += ["--variable", "analytics=#{analytics}"] unless analytics.empty?
     html, log, status = Open3.capture3(*command, :chdir => asset_dir(doc) || File.dirname(doc.path))
     log.each_line { |line| Jekyll.logger.warn("Explainer:", "#{doc.relative_path}: #{line.strip}") unless line.strip.empty? }
     raise Jekyll::Errors::FatalException, "Explainer: Pandoc failed on #{doc.relative_path}" unless status.success?

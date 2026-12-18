@@ -1,7 +1,8 @@
 /*
  * Copyright 2018 The Distill Template Authors
  * Modifications copyright 2026 Parallax: Parallax typography and colours.
- * Modifications copyright 2026 Nicholas Kern: themed caption colour.
+ * Modifications copyright 2026 Nicholas Kern: themed caption colour; smooth
+ * scrolling to in-page links.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,6 +33,14 @@ html {
   -webkit-text-size-adjust: 100%;
   /* A little room above anchor targets (the header scrolls away). */
   scroll-padding-top: 1.5rem;
+}
+
+/* Links within the page (contents, footnotes, citations, figures) scroll to
+   their target instead of jumping, unless the reader prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

@@ -23,7 +23,7 @@ d-citation-list {
 
 d-citation-list .references {
   grid-column: text;
-  font-size: 13.5px;
+  font-size: 12.5px;
   line-height: 1.45;
 }
 
