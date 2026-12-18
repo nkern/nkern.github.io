@@ -18,6 +18,7 @@ links: # badges in the byline: bare URLs, or {name, url, icon}
 backdrop: widgets/backdrop.js # drawn behind the title
 ---
 
+**This is a distill-inspired template post, and is an example post for my website (not to actually be published or read by an audience). Thus, it is entirely AI generated (unlike my actual posts). --NK, December 2026.**.
 
 # Why a power spectrum? {#sec-intro}
 
