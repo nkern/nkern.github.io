@@ -332,6 +332,10 @@ html[data-theme="dark"] {
   line-height: 1.5;
   color: var(--post-ink-1);
 }
+/* "(updated)" after a revision date */
+.post-byline__note {
+  color: var(--post-ink-2);
+}
 /* Tags and link badges two to a line, then onto the next. */
 .post-byline__tags {
   display: grid;

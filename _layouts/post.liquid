@@ -13,7 +13,8 @@ layout: default
 {% endif %}
 
 {% capture site_author %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
-{% assign last_date = page.last_modified_at | default: page.last_updated %}
+{% comment %} The date a post was last revised: `updated: 2026-12-17` in its front matter (or last_updated). {% endcomment %}
+{% assign last_date = page.updated | default: page.last_updated | default: page.last_modified_at %}
 
 <!-- The header follows the explainer posts' title block and byline (explainers-src/). -->
 <div class="post post--hero">
@@ -100,7 +101,7 @@ layout: default
         {{ page.date | date: '%B %-d, %Y' -}}
         {%- if last_date -%}
           <br>
-          updated {{ last_date | date: '%B %-d, %Y' -}}
+          {{ last_date | date: '%B %-d, %Y' }} <span class="post-byline__note">(updated)</span>
         {%- endif -%}
         {%- if page.meta -%}
           <br>
